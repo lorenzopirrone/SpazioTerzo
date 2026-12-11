@@ -41,10 +41,10 @@ func _on_body_entered(body: Node2D) -> void:
 		body.take_hit()
 
 func _on_area_entered(area: Area2D) -> void:
-	if can_be_punched and area.name == "PunchArea" and not _destroying:
+	if can_be_punched and _is_player_attack(area) and not _destroying:
 		_destroying = true
 
-		var player := area.get_parent()
+		var player := _get_attacker(area)
 
 		if player.has_method("add_interaction_score"):
 			player.add_interaction_score(score_value, multiplier_bar_value)
@@ -117,3 +117,15 @@ func _play_destroy_effect() -> void:
 
 	tween.set_parallel(false)
 	tween.tween_callback(queue_free)
+
+
+## True se l'area è il pugno del player oppure una coppa di gelato lanciata.
+func _is_player_attack(area: Area2D) -> bool:
+	return area.name == "PunchArea" or area.is_in_group("player_attack")
+
+
+## Restituisce il player che ha colpito (per i proiettili è chi li ha lanciati).
+func _get_attacker(area: Area2D) -> Node:
+	if area.has_method("get_shooter"):
+		return area.get_shooter()
+	return area.get_parent()

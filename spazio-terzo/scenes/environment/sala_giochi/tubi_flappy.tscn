@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_giochi/ostacolo_arcade.gd" id="1_ost"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tubo_flappy"]
+size = Vector2(110, 1400)
+
+[node name="TubiFlappy" type="Node2D"]
+
+[node name="TuboSopra" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_ost")
+
+[node name="Corpo" type="Polygon2D" parent="TuboSopra"]
+color = Color(0.35, 0.75, 0.2, 1)
+polygon = PackedVector2Array(-54, -1570, 54, -1570, 54, -204, -54, -204)
+
+[node name="Luce" type="Polygon2D" parent="TuboSopra"]
+color = Color(0.7, 0.95, 0.5, 1)
+polygon = PackedVector2Array(-44, -1570, -32, -1570, -32, -204, -44, -204)
+
+[node name="Bocca" type="Polygon2D" parent="TuboSopra"]
+color = Color(0.25, 0.6, 0.15, 1)
+polygon = PackedVector2Array(-60, -204, 60, -204, 60, -170, -60, -170)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TuboSopra"]
+position = Vector2(0, -870)
+shape = SubResource("RectangleShape2D_tubo_flappy")
+
+[node name="TuboSotto" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_ost")
+
+[node name="Corpo" type="Polygon2D" parent="TuboSotto"]
+color = Color(0.35, 0.75, 0.2, 1)
+polygon = PackedVector2Array(-54, 204, 54, 204, 54, 1570, -54, 1570)
+
+[node name="Luce" type="Polygon2D" parent="TuboSotto"]
+color = Color(0.7, 0.95, 0.5, 1)
+polygon = PackedVector2Array(-44, 204, -32, 204, -32, 1570, -44, 1570)
+
+[node name="Bocca" type="Polygon2D" parent="TuboSotto"]
+color = Color(0.25, 0.6, 0.15, 1)
+polygon = PackedVector2Array(-60, 170, 60, 170, 60, 204, -60, 204)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TuboSotto"]
+position = Vector2(0, 870)
+shape = SubResource("RectangleShape2D_tubo_flappy")

@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://xdhxmkvseg2l" path="res://scripts/trampoline.gd" id="1_tramp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rampa"]
+size = Vector2(120, 50)
+
+[node name="RampaSalto" type="Area2D"]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_tramp")
+launch_velocity = -950.0
+horizontal_boost = 600.0
+
+[node name="Rampa" type="Polygon2D" parent="."]
+color = Color(0.95, 0.35, 0.1, 1)
+polygon = PackedVector2Array(-90, 0, 90, 0, 90, -80)
+
+[node name="Striscia" type="Polygon2D" parent="."]
+color = Color(1, 0.9, 0.2, 1)
+polygon = PackedVector2Array(-30, -6, 70, -6, 70, -55)
+
+[node name="Freccia" type="Polygon2D" parent="."]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(20, -14, 55, -14, 55, -44, 48, -28, 30, -22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, -25)
+shape = SubResource("RectangleShape2D_rampa")

@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_giochi/ostacolo_arcade.gd" id="1_ost"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_popcorn"]
+size = Vector2(56, 70)
+
+[node name="SecchioPopcorn" type="Area2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_ost")
+distruttibile = true
+
+[node name="Secchio" type="Polygon2D" parent="."]
+color = Color(0.95, 0.95, 0.95, 1)
+polygon = PackedVector2Array(-32, -60, 32, -60, 24, 0, -24, 0)
+
+[node name="Striscia1" type="Polygon2D" parent="."]
+color = Color(0.9, 0.12, 0.15, 1)
+polygon = PackedVector2Array(-26, -60, -16, -60, -18, 0, -24, 0)
+
+[node name="Striscia2" type="Polygon2D" parent="."]
+color = Color(0.9, 0.12, 0.15, 1)
+polygon = PackedVector2Array(-6, -60, 4, -60, 2, 0, -4, 0)
+
+[node name="Striscia3" type="Polygon2D" parent="."]
+color = Color(0.9, 0.12, 0.15, 1)
+polygon = PackedVector2Array(14, -60, 24, -60, 22, 0, 16, 0)
+
+[node name="Popcorn1" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.7, 1)
+polygon = PackedVector2Array(-13, -64, -15.6, -57.6, -22, -55, -28.4, -57.6, -31, -64, -28.4, -70.4, -22, -73, -15.6, -70.4)
+
+[node name="Popcorn2" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.7, 1)
+polygon = PackedVector2Array(3, -70, 0.4, -63.6, -6, -61, -12.4, -63.6, -15, -70, -12.4, -76.4, -6, -79, 0.4, -76.4)
+
+[node name="Popcorn3" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.7, 1)
+polygon = PackedVector2Array(19, -66, 16.4, -59.6, 10, -57, 3.6, -59.6, 1, -66, 3.6, -72.4, 10, -75, 16.4, -72.4)
+
+[node name="Popcorn4" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.7, 1)
+polygon = PackedVector2Array(33, -62, 30.4, -55.6, 24, -53, 17.6, -55.6, 15, -62, 17.6, -68.4, 24, -71, 30.4, -68.4)
+
+[node name="Popcorn5" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.7, 1)
+polygon = PackedVector2Array(9, -78, 6.4, -71.6, 0, -69, -6.4, -71.6, -9, -78, -6.4, -84.4, -0, -87, 6.4, -84.4)
+
+[node name="Popcorn6" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.7, 1)
+polygon = PackedVector2Array(-5, -76, -7.6, -69.6, -14, -67, -20.4, -69.6, -23, -76, -20.4, -82.4, -14, -85, -7.6, -82.4)
+
+[node name="Popcorn7" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.7, 1)
+polygon = PackedVector2Array(25, -76, 22.4, -69.6, 16, -67, 9.6, -69.6, 7, -76, 9.6, -82.4, 16, -85, 22.4, -82.4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -35)
+shape = SubResource("RectangleShape2D_popcorn")

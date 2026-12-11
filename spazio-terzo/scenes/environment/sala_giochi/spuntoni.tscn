@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_giochi/ostacolo_arcade.gd" id="1_ost"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spuntoni"]
+size = Vector2(150, 34)
+
+[node name="Spuntoni" type="Area2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_ost")
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.3, 0.3, 0.35, 1)
+polygon = PackedVector2Array(-80, -8, 80, -8, 80, 0, -80, 0)
+
+[node name="Punta1" type="Polygon2D" parent="."]
+color = Color(0.82, 0.84, 0.9, 1)
+polygon = PackedVector2Array(-80, -8, -48, -8, -64, -46)
+
+[node name="Punta2" type="Polygon2D" parent="."]
+color = Color(0.82, 0.84, 0.9, 1)
+polygon = PackedVector2Array(-48, -8, -16, -8, -32, -46)
+
+[node name="Punta3" type="Polygon2D" parent="."]
+color = Color(0.82, 0.84, 0.9, 1)
+polygon = PackedVector2Array(-16, -8, 16, -8, 0, -46)
+
+[node name="Punta4" type="Polygon2D" parent="."]
+color = Color(0.82, 0.84, 0.9, 1)
+polygon = PackedVector2Array(16, -8, 48, -8, 32, -46)
+
+[node name="Punta5" type="Polygon2D" parent="."]
+color = Color(0.82, 0.84, 0.9, 1)
+polygon = PackedVector2Array(48, -8, 80, -8, 64, -46)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_spuntoni")

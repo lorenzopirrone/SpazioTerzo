@@ -170,7 +170,7 @@ func _on_obstacle_body_entered(body: Node2D) -> void:
 func _on_obstacle_area_entered(area: Area2D) -> void:
 	print("AREA ENTRATA: ", area.name)
 
-	if area.name != "PunchArea":
+	if area.name != "PunchArea" and not area.is_in_group("player_attack"):
 		return
 
 	print("DISTRUZIONE RICHIESTA DAL PUGNO")
@@ -184,7 +184,9 @@ func _on_obstacle_area_entered(area: Area2D) -> void:
 	if impact_audio != null:
 		impact_audio.play()
 
-	var player := area.get_parent()
+	var player: Node = area.get_parent()
+	if area.has_method("get_shooter"):
+		player = area.get_shooter()
 	obstacle.get_node("CollisionShape2D").set_deferred("disabled", true)
 
 	if player.has_method("add_interaction_score"):

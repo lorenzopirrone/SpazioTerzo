@@ -51,6 +51,9 @@ const ANIMATION_PUNCH_RELEASE: StringName = &"Punch_Release"
 
 
 @export_group("Punch Visuals")
+## Sprite del corpo del player (nodo "Vespro"): serve a rimettere dritto il corpo
+## quando un'animazione del pugno viene interrotta (es. salto o danno).
+@export var body_sprite: Sprite2D
 @export var punch_sprite: Sprite2D
 @export var punch_charge_sparkle: AnimatedSprite2D
 @export var punch_reference: Node2D
@@ -156,6 +159,18 @@ var _press_started_on_punch: bool = false
 ## Tempo di pressione necessario per iniziare a caricare il pugno.
 @export var punch_hold_threshold: float = 0.18
 
+@export_group("Flappy Mode")
+## Gravità usata nella modalità volo (sezione stile Flappy Bird).
+@export var flappy_gravity: float = 1300.0
+## Spinta verso l'alto di ogni battito d'ali (più è negativa, più sale).
+@export var flappy_flap_velocity: float = -520.0
+## Velocità massima di caduta nella modalità volo.
+@export var flappy_max_fall_speed: float = 750.0
+
+## Se true il salto diventa un "battito d'ali" utilizzabile anche in aria.
+var flappy_mode: bool = false
+var _scripted_motion: bool = false
+
 var _coyote_timer: float = 0.0
 var _jump_buffer_timer: float = 0.0
 var _punch_touch_index: int = -1
@@ -213,6 +228,16 @@ func play_animation(animation_name: StringName) -> void:
 	if not animation_player.has_animation(animation_name):
 		return
 
+	# Se un'altra animazione interrompe il rilascio del pugno, lo stato di
+	# rilascio va chiuso, altrimenti il player resta bloccato su un frame.
+	if animation_name != ANIMATION_PUNCH_RELEASE:
+		_is_punch_releasing = false
+
+	# Le animazioni di salto/caduta/danno non hanno una traccia di rotazione:
+	# rimettiamo dritto il corpo nel caso il pugno l'avesse lasciato inclinato.
+	if body_sprite != null and not _is_punch_animation(animation_name):
+		body_sprite.rotation = 0.0
+
 	_current_animation = animation_name
 	animation_player.play(animation_name)
 	_update_animation_speed()
@@ -252,6 +277,13 @@ func _physics_process(delta: float) -> void:
 					_invulnerability_timer - delta,
 				0.0
 			)
+
+	# Movimento guidato da un altro nodo (es. giro della morte):
+	# la posizione la decide lui, qui aggiorniamo solo punteggio ed effetti.
+	if _scripted_motion:
+		_update_damage_flash(delta)
+		_update_distance_score()
+		return
 
 	if _grind_active:
 		velocity = Vector2.ZERO
@@ -293,9 +325,11 @@ func _physics_process(delta: float) -> void:
 		_coyote_timer = coyote_time
 	else:
 		_coyote_timer = maxf(_coyote_timer - delta, 0.0)
+		var current_gravity: float = flappy_gravity if flappy_mode else gravity
+		var current_max_fall: float = flappy_max_fall_speed if flappy_mode else max_fall_speed
 		velocity.y = minf(
-			velocity.y + gravity * delta,
-			max_fall_speed
+			velocity.y + current_gravity * delta,
+			current_max_fall
 		)
 
 	if _jump_buffer_timer > 0.0:
@@ -346,6 +380,21 @@ func _input(event: InputEvent) -> void:
 	if _dead:
 		return
 
+	# Tastiera: Spazio = salto, F = carica/rilascio pugno.
+	if event.is_action("runner_jump"):
+		if event.is_pressed() and not event.is_echo():
+			_on_jump_key_pressed()
+		return
+
+	if event.is_action("runner_punch"):
+		if event.is_echo():
+			return
+		if event.is_pressed():
+			_on_punch_key_pressed()
+		else:
+			_on_punch_key_released()
+		return
+
 	if event is InputEventScreenTouch:
 		_handle_unified_press(event.pressed, event.index)
 
@@ -356,15 +405,19 @@ func _input(event: InputEvent) -> void:
 
 
 func take_hit() -> void:
-	if _dead or _invulnerability_timer > 0.0:
+	if _dead or _invulnerability_timer > 0.0 or _scripted_motion:
 		return
 
 	reset_multiplier()
 	_end_grind()
 
 	_is_charging = false
+	_is_punch_releasing = false
 	_charge_time = 0.0
+	_update_charge_bar(0.0)
 	punch_sprite.visible = false
+	if punch_animation_player != null:
+		punch_animation_player.stop()
 
 	if punch_charge_sparkle:
 		punch_charge_sparkle.visible = false
@@ -545,10 +598,100 @@ func _handle_unified_press(pressed: bool, touch_index: int) -> void:
 
 
 func _buffer_jump() -> void:
-	if _dead:
+	if _dead or _scripted_motion:
+		return
+
+	# In modalità volo ogni pressione è un battito d'ali, anche in aria.
+	if flappy_mode:
+		_flap()
 		return
 
 	_jump_buffer_timer = jump_buffer_time
+
+
+func _on_jump_key_pressed() -> void:
+	if _scripted_motion:
+		return
+
+	if _grind_active:
+		_end_grind()
+		_jump()
+	else:
+		_buffer_jump()
+
+
+func _on_punch_key_pressed() -> void:
+	if _is_charging:
+		return
+
+	# _begin_punch_charge controlla da solo se il pugno è sbloccato.
+	_begin_punch_charge()
+
+
+func _on_punch_key_released() -> void:
+	if _is_charging:
+		_release_punch()
+
+
+func _flap() -> void:
+	velocity.y = flappy_flap_velocity
+	_coyote_timer = 0.0
+	_jump_buffer_timer = 0.0
+
+	if not _is_charging and not _is_punch_releasing:
+		play_animation(ANIMATION_JUMP)
+
+	if jump_audio != null:
+		jump_audio.play()
+
+
+## Attiva/disattiva la modalità volo (sezione stile Flappy Bird).
+func set_flappy_mode(enabled: bool) -> void:
+	flappy_mode = enabled
+	_jump_buffer_timer = 0.0
+
+
+## Un altro nodo (es. giro della morte) prende il controllo della posizione.
+func begin_scripted_motion() -> void:
+	if _dead:
+		return
+
+	_end_grind()
+	_scripted_motion = true
+	velocity = Vector2.ZERO
+	_coyote_timer = 0.0
+	_jump_buffer_timer = 0.0
+	_knockback_timer = 0.0
+	play_animation(ANIMATION_RUN)
+
+
+## Restituisce il controllo al player alla fine del movimento guidato.
+func end_scripted_motion() -> void:
+	_scripted_motion = false
+	global_rotation = 0.0
+	velocity = Vector2(run_speed, 0.0)
+
+
+func is_in_scripted_motion() -> bool:
+	return _scripted_motion
+
+
+## Sposta subito il player (es. entrando in un cabinato) senza regalare
+## punti distanza per lo spostamento.
+func teleport_to(new_position: Vector2) -> void:
+	_end_grind()
+
+	# Annulla un eventuale rinculo da danno, altrimenti riporterebbe
+	# il player indietro verso il punto in cui è stato colpito.
+	_knockback_timer = 0.0
+	if _music_waiting_for_return:
+		_music_waiting_for_return = false
+		if music_player != null:
+			music_player.stream_paused = false
+
+	global_position = new_position
+	velocity.y = 0.0
+	_last_score_x = new_position.x
 
 
 func _begin_punch_charge() -> void:
@@ -645,7 +788,11 @@ func _release_punch() -> void:
 
 func _jump() -> void:
 	velocity.y = jump_velocity
-	play_animation(ANIMATION_JUMP)
+
+	# Se stiamo caricando o rilasciando il pugno, il salto non deve
+	# interrompere l'animazione del pugno.
+	if not _is_charging and not _is_punch_releasing:
+		play_animation(ANIMATION_JUMP)
 	_coyote_timer = 0.0
 	_jump_buffer_timer = 0.0
 	if grind_visual != null:
@@ -685,14 +832,10 @@ func _update_movement_animation() -> void:
 	if _is_punch_releasing:
 		return
 
+	# Durante la carica teniamo la posa del pugno anche in aria:
+	# prima in aria partivano salto/caduta e il pugno restava "staccato" dal corpo.
 	if _is_charging:
-		if is_on_floor():
-			play_animation(ANIMATION_PUNCH_CHARGE)
-		elif velocity.y < 0.0:
-			play_animation(ANIMATION_JUMP)
-		else:
-			play_animation(ANIMATION_FALL)
-
+		play_animation(ANIMATION_PUNCH_CHARGE)
 		return
 
 	if is_on_floor():
@@ -701,6 +844,12 @@ func _update_movement_animation() -> void:
 		play_animation(ANIMATION_JUMP)
 	else:
 		play_animation(ANIMATION_FALL)
+
+
+func _is_punch_animation(animation_name: StringName) -> bool:
+	return animation_name == ANIMATION_PUNCH_START \
+		or animation_name == ANIMATION_PUNCH_CHARGE \
+		or animation_name == ANIMATION_PUNCH_RELEASE
 
 
 func _update_animation_speed() -> void:

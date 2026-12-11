@@ -382,7 +382,7 @@ _data = {
 &"Vespro_Run": SubResource("Animation_afsss")
 }
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("grind_hook_front", "grind_hook_back", "grind_visual", "grind_spark_particles", "grind_audio", "punch_sprite", "punch_charge_sparkle", "punch_reference", "punch_charge_reference", "punch_animation_player", "punch_speed_effect", "jump_audio", "release_audio") groups=["player"]]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("grind_hook_front", "grind_hook_back", "grind_visual", "grind_spark_particles", "grind_audio", "body_sprite", "punch_sprite", "punch_charge_sparkle", "punch_reference", "punch_charge_reference", "punch_animation_player", "punch_speed_effect", "jump_audio", "release_audio") groups=["player"]]
 process_mode = 1
 scale = Vector2(2.111571, 2.111571)
 collision_layer = 9
@@ -396,6 +396,7 @@ grind_spark_particles = NodePath("GrindSparkReference/SparkParticles")
 grind_audio = NodePath("GrindAudio")
 max_charge_time = 2.5
 punch_duration = 0.7
+body_sprite = NodePath("Vespro")
 punch_sprite = NodePath("Vespro/PunchSprite")
 punch_charge_sparkle = NodePath("Vespro/punch_charge_sparkle")
 punch_reference = NodePath("Punch Reference")

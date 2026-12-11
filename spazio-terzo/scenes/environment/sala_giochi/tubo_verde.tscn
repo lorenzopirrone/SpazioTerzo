@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tubo"]
+size = Vector2(104, 130)
+
+[node name="TuboVerde" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -65)
+shape = SubResource("RectangleShape2D_tubo")
+
+[node name="Corpo" type="Polygon2D" parent="."]
+color = Color(0.1, 0.62, 0.2, 1)
+polygon = PackedVector2Array(-44, -110, 44, -110, 44, 0, -44, 0)
+
+[node name="LuceCorpo" type="Polygon2D" parent="."]
+color = Color(0.45, 0.88, 0.45, 1)
+polygon = PackedVector2Array(-32, -110, -20, -110, -20, 0, -32, 0)
+
+[node name="Bocca" type="Polygon2D" parent="."]
+color = Color(0.08, 0.55, 0.16, 1)
+polygon = PackedVector2Array(-52, -130, 52, -130, 52, -106, -52, -106)
+
+[node name="LuceBocca" type="Polygon2D" parent="."]
+color = Color(0.45, 0.88, 0.45, 1)
+polygon = PackedVector2Array(-40, -128, -28, -128, -28, -108, -40, -108)
+
+[node name="Ombra" type="Polygon2D" parent="."]
+color = Color(0.04, 0.35, 0.1, 1)
+polygon = PackedVector2Array(28, -106, 44, -106, 44, 0, 28, 0)
+

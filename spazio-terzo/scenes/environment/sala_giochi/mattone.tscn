@@ -1,0 +1,34 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mattone"]
+size = Vector2(64, 64)
+
+[node name="Mattone" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mattone")
+
+[node name="Malta" type="Polygon2D" parent="."]
+color = Color(0.35, 0.15, 0.08, 1)
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Mattone1" type="Polygon2D" parent="."]
+color = Color(0.78, 0.36, 0.18, 1)
+polygon = PackedVector2Array(-30, -30, -2, -30, -2, -4, -30, -4)
+
+[node name="Mattone2" type="Polygon2D" parent="."]
+color = Color(0.78, 0.36, 0.18, 1)
+polygon = PackedVector2Array(2, -30, 30, -30, 30, -4, 2, -4)
+
+[node name="Mattone3" type="Polygon2D" parent="."]
+color = Color(0.78, 0.36, 0.18, 1)
+polygon = PackedVector2Array(-30, 0, -16, 0, -16, 30, -30, 30)
+
+[node name="Mattone4" type="Polygon2D" parent="."]
+color = Color(0.78, 0.36, 0.18, 1)
+polygon = PackedVector2Array(-12, 0, 16, 0, 16, 30, -12, 30)
+
+[node name="Mattone5" type="Polygon2D" parent="."]
+color = Color(0.78, 0.36, 0.18, 1)
+polygon = PackedVector2Array(20, 0, 30, 0, 30, 30, 20, 30)
+

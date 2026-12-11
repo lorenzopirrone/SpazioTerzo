@@ -1,0 +1,75 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_giochi/cubo_punti.gd" id="1_cubo"]
+[ext_resource type="FontFile" uid="uid://b5yh15243snda" path="res://Font/PIXELMANIA.TTF" id="9_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cubo"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensore"]
+size = Vector2(50, 14)
+
+[node name="CuboPunti" type="StaticBody2D" node_paths=PackedStringArray("grafica", "colore_cubo", "simbolo", "sensore", "moneta_effetto")]
+script = ExtResource("1_cubo")
+grafica = NodePath("Grafica")
+colore_cubo = NodePath("Grafica/Colore")
+simbolo = NodePath("Grafica/Simbolo")
+sensore = NodePath("Sensore")
+moneta_effetto = NodePath("MonetaEffetto")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_cubo")
+
+[node name="MonetaEffetto" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, -40)
+
+[node name="Moneta" type="Polygon2D" parent="MonetaEffetto"]
+color = Color(1, 0.85, 0.15, 1)
+polygon = PackedVector2Array(11, 0, 9.9, 6.5, 6.9, 11.7, 2.4, 14.6, -2.4, 14.6, -6.9, 11.7, -9.9, 6.5, -11, 0, -9.9, -6.5, -6.9, -11.7, -2.4, -14.6, 2.4, -14.6, 6.9, -11.7, 9.9, -6.5)
+
+[node name="Grafica" type="Node2D" parent="."]
+
+[node name="Bordo" type="Polygon2D" parent="Grafica"]
+color = Color(0.55, 0.35, 0.05, 1)
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[node name="Colore" type="Polygon2D" parent="Grafica"]
+color = Color(1, 0.78, 0.1, 1)
+polygon = PackedVector2Array(-28, -28, 28, -28, 28, 28, -28, 28)
+
+[node name="Rivetto1" type="Polygon2D" parent="Grafica"]
+color = Color(0.55, 0.35, 0.05, 1)
+polygon = PackedVector2Array(-25, -25, -19, -25, -19, -19, -25, -19)
+
+[node name="Rivetto2" type="Polygon2D" parent="Grafica"]
+color = Color(0.55, 0.35, 0.05, 1)
+polygon = PackedVector2Array(19, -25, 25, -25, 25, -19, 19, -19)
+
+[node name="Rivetto3" type="Polygon2D" parent="Grafica"]
+color = Color(0.55, 0.35, 0.05, 1)
+polygon = PackedVector2Array(-25, 19, -19, 19, -19, 25, -25, 25)
+
+[node name="Rivetto4" type="Polygon2D" parent="Grafica"]
+color = Color(0.55, 0.35, 0.05, 1)
+polygon = PackedVector2Array(19, 19, 25, 19, 25, 25, 19, 25)
+
+[node name="Simbolo" type="Label" parent="Grafica"]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.55, 0.3, 0.05, 1)
+theme_override_fonts/font = ExtResource("9_font")
+theme_override_font_sizes/font_size = 32
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sensore" type="Area2D" parent="."]
+position = Vector2(0, 39)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensore"]
+shape = SubResource("RectangleShape2D_sensore")
