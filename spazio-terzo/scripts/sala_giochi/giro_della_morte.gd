@@ -18,8 +18,9 @@ extends Node2D
 	set(value):
 		spessore = value
 		queue_redraw()
-## Spostamento in avanti tra entrata e uscita (così il giro è una "spirale").
-@export var spostamento_uscita: float = 260.0:
+## Spostamento in avanti tra entrata e uscita. Avviene solo nell'ultimo
+## pezzo in basso, così il giro resta un cerchio perfetto.
+@export var spostamento_uscita: float = 180.0:
 	set(value):
 		spostamento_uscita = value
 		queue_redraw()
@@ -97,9 +98,17 @@ func _on_ingresso_body_entered(body: Node2D) -> void:
 	_player.begin_scripted_motion()
 
 
+## Parte finale del giro (da 0 a 1) in cui il binario si sposta verso l'uscita.
+@export_range(0.05, 0.5) var tratto_uscita: float = 0.18:
+	set(value):
+		tratto_uscita = value
+		queue_redraw()
+
+
 ## Punto del giro all'angolo t (0 = in basso, poi destra, alto, sinistra).
 func _punto_sul_giro(t: float, r: float) -> Vector2:
-	var avanzamento: float = spostamento_uscita * (t / TAU)
+	var inizio_uscita: float = 1.0 - tratto_uscita
+	var avanzamento: float = spostamento_uscita * smoothstep(inizio_uscita, 1.0, t / TAU)
 	return Vector2(sin(t) * r + avanzamento, cos(t) * r)
 
 

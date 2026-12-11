@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://d2ksojfko24ps"]
+[gd_scene load_steps=27 format=3 uid="uid://d2ksojfko24ps"]
 
 [ext_resource type="Script" uid="uid://bmdaxe4v554mg" path="res://scripts/level_root.gd" id="1_level_root"]
 [ext_resource type="Script" uid="uid://dct11fo22cgaa" path="res://scripts/runner_camera.gd" id="2_runner_camer"]
@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/spuntoni.tscn" id="20_spuntoni"]
 [ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/secchio_popcorn.tscn" id="21_secchio_popc"]
 [ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/tubi_flappy.tscn" id="22_tubi_flappy"]
+[ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/luce_neon.tscn" id="23_luce_neon"]
+[ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/insegna_neon.tscn" id="24_insegna_neon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(83500, 64)
@@ -67,10 +69,10 @@ player = NodePath("../../../Player")
 [node name="PunchUnlocked" parent="LevelUI/UI" index="4" node_paths=PackedStringArray("player")]
 player = NodePath("../../../Player")
 
-[node name="Dissolvenza" type="CanvasLayer" parent="."]
+[node name="Passaggio" type="CanvasLayer" parent="."]
 layer = 10
 
-[node name="Nero" type="ColorRect" parent="Dissolvenza"]
+[node name="Colore" type="ColorRect" parent="Passaggio" groups=["passaggio_cabinato"]]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -79,7 +81,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="Titolo" type="Label" parent="Dissolvenza"]
+[node name="Titolo" type="Label" parent="Passaggio" groups=["titolo_sezione"]]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,7 +118,7 @@ z_index = -20
 color = Color(0.1, 0.05, 0.18, 1)
 polygon = PackedVector2Array(-1900, -2200, 7900, -2200, 7900, 1300, -1900, 1300)
 
-[node name="SfondoFunghi" type="Polygon2D" parent="Sfondi"]
+[node name="SfondoSuper" type="Polygon2D" parent="Sfondi"]
 z_index = -20
 color = Color(0.42, 0.65, 1, 1)
 polygon = PackedVector2Array(8100, -2200, 23900, -2200, 23900, 1300, 8100, 1300)
@@ -126,7 +128,7 @@ z_index = -20
 color = Color(0.1, 0.05, 0.18, 1)
 polygon = PackedVector2Array(24100, -2200, 30900, -2200, 30900, 1300, 24100, 1300)
 
-[node name="SfondoTurbo" type="Polygon2D" parent="Sfondi"]
+[node name="SfondoSonica" type="Polygon2D" parent="Sfondi"]
 z_index = -20
 color = Color(0.2, 0.55, 0.95, 1)
 polygon = PackedVector2Array(31100, -2200, 54400, -2200, 54400, 1300, 31100, 1300)
@@ -136,7 +138,7 @@ z_index = -20
 color = Color(0.1, 0.05, 0.18, 1)
 polygon = PackedVector2Array(54600, -2200, 61400, -2200, 61400, 1300, 54600, 1300)
 
-[node name="SfondoVolo" type="Polygon2D" parent="Sfondi"]
+[node name="SfondoFlappyBass" type="Polygon2D" parent="Sfondi"]
 z_index = -20
 color = Color(0.45, 0.78, 0.85, 1)
 polygon = PackedVector2Array(61600, -2200, 74400, -2200, 74400, 1300, 61600, 1300)
@@ -163,12 +165,12 @@ z_index = 1
 color = Color(0.9, 0.2, 0.75, 1)
 polygon = PackedVector2Array(-1900, -32, 7900, -32, 7900, -14, -1900, -14)
 
-[node name="TerrenoFunghi" type="Polygon2D" parent="Terreno"]
+[node name="TerrenoSuper" type="Polygon2D" parent="Terreno"]
 z_index = 1
 color = Color(0.75, 0.42, 0.2, 1)
 polygon = PackedVector2Array(8100, -32, 23900, -32, 23900, 1100, 8100, 1100)
 
-[node name="TerrenoFunghiBordo" type="Polygon2D" parent="Terreno"]
+[node name="TerrenoSuperBordo" type="Polygon2D" parent="Terreno"]
 z_index = 1
 color = Color(0.25, 0.75, 0.2, 1)
 polygon = PackedVector2Array(8100, -32, 23900, -32, 23900, -14, 8100, -14)
@@ -183,12 +185,12 @@ z_index = 1
 color = Color(0.9, 0.2, 0.75, 1)
 polygon = PackedVector2Array(24100, -32, 30900, -32, 30900, -14, 24100, -14)
 
-[node name="TerrenoTurbo" type="Polygon2D" parent="Terreno"]
+[node name="TerrenoSonica" type="Polygon2D" parent="Terreno"]
 z_index = 1
 color = Color(0.6, 0.35, 0.15, 1)
 polygon = PackedVector2Array(31100, -32, 54400, -32, 54400, 1100, 31100, 1100)
 
-[node name="TerrenoTurboBordo" type="Polygon2D" parent="Terreno"]
+[node name="TerrenoSonicaBordo" type="Polygon2D" parent="Terreno"]
 z_index = 1
 color = Color(0.2, 0.85, 0.3, 1)
 polygon = PackedVector2Array(31100, -32, 54400, -32, 54400, -14, 31100, -14)
@@ -203,12 +205,12 @@ z_index = 1
 color = Color(0.9, 0.2, 0.75, 1)
 polygon = PackedVector2Array(54600, -32, 61400, -32, 61400, -14, 54600, -14)
 
-[node name="TerrenoVolo" type="Polygon2D" parent="Terreno"]
+[node name="TerrenoFlappyBass" type="Polygon2D" parent="Terreno"]
 z_index = 1
 color = Color(0.85, 0.8, 0.5, 1)
 polygon = PackedVector2Array(61600, -32, 74400, -32, 74400, 1100, 61600, 1100)
 
-[node name="TerrenoVoloBordo" type="Polygon2D" parent="Terreno"]
+[node name="TerrenoFlappyBassBordo" type="Polygon2D" parent="Terreno"]
 z_index = 1
 color = Color(0.4, 0.8, 0.3, 1)
 polygon = PackedVector2Array(61600, -32, 74400, -32, 74400, -14, 61600, -14)
@@ -230,14 +232,14 @@ polygon = PackedVector2Array(74600, -32, 81400, -32, 81400, -14, 74600, -14)
 [node name="CabinatoSfondo1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(300, 478)
+position = Vector2(750, 478)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
 
 [node name="CabinatoSfondo2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(820, 478)
+position = Vector2(1270, 478)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
@@ -246,7 +248,7 @@ colore_insegna = Color(0.3, 0.9, 0.4, 1)
 [node name="CabinatoSfondo3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(1340, 478)
+position = Vector2(1790, 478)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
@@ -255,14 +257,14 @@ colore_insegna = Color(1, 0.85, 0.2, 1)
 [node name="CabinatoSfondo4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(1860, 478)
+position = Vector2(2310, 478)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
 
 [node name="CabinatoSfondo5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(2380, 478)
+position = Vector2(2830, 478)
 scale = Vector2(0.8, 0.8)
 nome = "PINBALL"
 colore_schermo = Color(1, 0.4, 0.2, 1)
@@ -271,7 +273,7 @@ colore_insegna = Color(0.3, 0.9, 0.4, 1)
 [node name="CabinatoSfondo6" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(2900, 478)
+position = Vector2(3350, 478)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
@@ -280,14 +282,14 @@ colore_insegna = Color(1, 0.85, 0.2, 1)
 [node name="CabinatoSfondo7" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(3420, 478)
+position = Vector2(3870, 478)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 
 [node name="CabinatoSfondo8" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(3940, 478)
+position = Vector2(4390, 478)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
@@ -296,7 +298,7 @@ colore_insegna = Color(0.3, 0.9, 0.4, 1)
 [node name="CabinatoSfondo9" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(4460, 478)
+position = Vector2(4910, 478)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
 colore_schermo = Color(0.6, 0.4, 1, 1)
@@ -305,28 +307,143 @@ colore_insegna = Color(1, 0.85, 0.2, 1)
 [node name="CabinatoSfondo10" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(4980, 478)
+position = Vector2(5430, 478)
 scale = Vector2(0.8, 0.8)
 nome = "PINBALL"
 
-[node name="CabinatoSfondo11" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
-position = Vector2(5500, 478)
-scale = Vector2(0.8, 0.8)
-nome = "SPACE"
-colore_schermo = Color(1, 0.4, 0.2, 1)
-colore_insegna = Color(0.3, 0.9, 0.4, 1)
-
-[node name="NeonAlto1" type="Polygon2D" parent="Sezioni/1_SalaGiochi"]
+[node name="NeonStrisciaAlta1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(1, 0.2, 0.8, 0.8)
-polygon = PackedVector2Array(-1500, -420, 7500, -420, 7500, -405, -1500, -405)
+position = Vector2(3000, -200)
+larghezza = 9000.0
+spessore = 5.0
+alone = 0.5
 
-[node name="NeonBasso1" type="Polygon2D" parent="Sezioni/1_SalaGiochi"]
+[node name="NeonStrisciaBassa1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(0.2, 0.9, 1, 0.8)
-polygon = PackedVector2Array(-1500, -380, 7500, -380, 7500, -370, -1500, -370)
+position = Vector2(3000, -170)
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 9000.0
+spessore = 4.0
+alone = 0.4
+sfasamento = 1.5
+
+[node name="LuceNeon1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(1010, 20)
+forma = 5
+larghezza = 110.0
+altezza = 110.0
+
+[node name="InsegnaNeon1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(1270, -90)
+colore = Color(1, 0.85, 0.2, 1)
+dimensione = 34
+sfarfallio = true
+
+[node name="LuceNeon2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(1530, 20)
+forma = 4
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 150.0
+altezza = 80.0
+sfasamento = 0.9
+
+[node name="LuceNeon3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(2050, 20)
+forma = 6
+colore = Color(1, 0.85, 0.2, 1)
+larghezza = 70.0
+sfarfallio = true
+sfasamento = 1.8
+
+[node name="InsegnaNeon2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(2310, -90)
+testo = "HIGH SCORE"
+colore = Color(0.65, 0.4, 1, 1)
+dimensione = 34
+sfasamento = 1.4
+
+[node name="LuceNeon4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(2570, 20)
+forma = 2
+colore = Color(0.5, 1, 0.3, 1)
+larghezza = 120.0
+sfasamento = 2.7
+
+[node name="LuceNeon5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(3090, 20)
+forma = 7
+colore = Color(0.65, 0.4, 1, 1)
+larghezza = 180.0
+altezza = 26.0
+sfasamento = 3.6
+
+[node name="InsegnaNeon3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(3350, -90)
+testo = "PLAYER 1"
+dimensione = 34
+sfarfallio = true
+sfasamento = 2.8
+
+[node name="LuceNeon6" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(3610, 20)
+forma = 1
+larghezza = 130.0
+altezza = 90.0
+sfasamento = 4.5
+
+[node name="LuceNeon7" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(4130, 20)
+forma = 5
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 110.0
+altezza = 110.0
+sfarfallio = true
+sfasamento = 5.4
+
+[node name="InsegnaNeon4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(4390, -90)
+colore = Color(0.5, 1, 0.3, 1)
+dimensione = 34
+sfasamento = 4.2
+
+[node name="LuceNeon8" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(4650, 20)
+forma = 4
+colore = Color(1, 0.85, 0.2, 1)
+larghezza = 150.0
+altezza = 80.0
+sfasamento = 6.3
+
+[node name="LuceNeon9" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(5170, 20)
+forma = 6
+colore = Color(0.5, 1, 0.3, 1)
+larghezza = 70.0
+sfasamento = 7.2
+
+[node name="InsegnaNeon5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(5430, -90)
+testo = "HIGH SCORE"
+colore = Color(1, 0.2, 0.8, 1)
+dimensione = 34
+sfarfallio = true
+sfasamento = 5.6
+
+[node name="LuceNeon10" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(5690, 20)
+forma = 2
+colore = Color(0.65, 0.4, 1, 1)
+larghezza = 120.0
+sfasamento = 8.1
+
+[node name="NeonPavimento1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
+z_index = 2
+position = Vector2(3000, 508)
+colore = Color(0.9, 0.2, 0.75, 1)
+larghezza = 9000.0
+spessore = 4.0
+alone = 0.35
+pulsazione = false
 
 [node name="InsegnaSala" type="Label" parent="Sezioni/1_SalaGiochi"]
 z_index = -12
@@ -424,513 +541,570 @@ position = Vector2(3950, 478)
 [node name="SecchioPopcorn3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("21_secchio_popc")]
 position = Vector2(5350, 478)
 
-[node name="CabinatoIngresso1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSuper" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(6000, 478)
 scale = Vector2(1.15, 1.15)
-nome = "FUNGHI"
-colore_schermo = Color(0.4, 0.75, 1, 1)
+nome = "SUPER"
+colore_schermo = Color(0.42, 0.65, 1, 1)
 colore_insegna = Color(0.9, 0.2, 0.2, 1)
 
-[node name="ArrivoFunghi" type="Marker2D" parent="Sezioni/1_SalaGiochi"]
+[node name="ArrivoSuper" type="Marker2D" parent="Sezioni/1_SalaGiochi"]
 position = Vector2(10150, 418)
 
-[node name="CambioSezione1" parent="Sezioni/1_SalaGiochi" node_paths=PackedStringArray("destinazione", "dissolvenza", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
-position = Vector2(6000, 478)
+[node name="CambioSezione1" parent="Sezioni/1_SalaGiochi" node_paths=PackedStringArray("destinazione", "cabinato_ingresso", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+position = Vector2(5860, 478)
 modalita = 1
-titolo_sezione = "FUNGHI SALTERINI"
-destinazione = NodePath("../ArrivoFunghi")
-dissolvenza = NodePath("../../../Dissolvenza/Nero")
-etichetta_titolo = NodePath("../../../Dissolvenza/Titolo")
+titolo_sezione = "SUPER"
+destinazione = NodePath("../ArrivoSuper")
+cabinato_ingresso = NodePath("../CabinatoSuper")
+colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
+etichetta_titolo = NodePath("../../../Passaggio/Titolo")
 
-[node name="2_Funghi" type="Node2D" parent="Sezioni"]
+[node name="2_Super" type="Node2D" parent="Sezioni"]
 
-[node name="Collina1" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina1" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(9460, 478, 8940, 478, 8948.9, 431.4, 8974.8, 388, 9016.2, 350.7, 9070, 322.1, 9132.7, 304.1, 9200, 298, 9267.3, 304.1, 9330, 322.1, 9383.8, 350.7, 9425.2, 388, 9451.1, 431.4)
 
-[node name="Collina2" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina2" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(10620, 478, 9980, 478, 9990.9, 415.9, 10022.9, 358, 10073.7, 308.3, 10140, 270.2, 10217.2, 246.2, 10300, 238, 10382.8, 246.2, 10460, 270.2, 10526.3, 308.3, 10577.1, 358, 10609.1, 415.9)
 
-[node name="Collina3" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina3" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(11780, 478, 11020, 478, 11032.9, 431.4, 11070.9, 388, 11131.3, 350.7, 11210, 322.1, 11301.6, 304.1, 11400, 298, 11498.4, 304.1, 11590, 322.1, 11668.7, 350.7, 11729.1, 388, 11767.1, 431.4)
 
-[node name="Collina4" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina4" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(12760, 478, 12240, 478, 12248.9, 415.9, 12274.8, 358, 12316.2, 308.3, 12370, 270.2, 12432.7, 246.2, 12500, 238, 12567.3, 246.2, 12630, 270.2, 12683.8, 308.3, 12725.2, 358, 12751.1, 415.9)
 
-[node name="Collina5" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina5" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(13920, 478, 13280, 478, 13290.9, 431.4, 13322.9, 388, 13373.7, 350.7, 13440, 322.1, 13517.2, 304.1, 13600, 298, 13682.8, 304.1, 13760, 322.1, 13826.3, 350.7, 13877.1, 388, 13909.1, 431.4)
 
-[node name="Collina6" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina6" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(15080, 478, 14320, 478, 14332.9, 415.9, 14370.9, 358, 14431.3, 308.3, 14510, 270.2, 14601.6, 246.2, 14700, 238, 14798.4, 246.2, 14890, 270.2, 14968.7, 308.3, 15029.1, 358, 15067.1, 415.9)
 
-[node name="Collina7" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina7" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(16060, 478, 15540, 478, 15548.9, 431.4, 15574.8, 388, 15616.2, 350.7, 15670, 322.1, 15732.7, 304.1, 15800, 298, 15867.3, 304.1, 15930, 322.1, 15983.8, 350.7, 16025.2, 388, 16051.1, 431.4)
 
-[node name="Collina8" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina8" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(17220, 478, 16580, 478, 16590.9, 415.9, 16622.9, 358, 16673.7, 308.3, 16740, 270.2, 16817.2, 246.2, 16900, 238, 16982.8, 246.2, 17060, 270.2, 17126.3, 308.3, 17177.1, 358, 17209.1, 415.9)
 
-[node name="Collina9" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina9" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(18380, 478, 17620, 478, 17632.9, 431.4, 17670.9, 388, 17731.3, 350.7, 17810, 322.1, 17901.6, 304.1, 18000, 298, 18098.4, 304.1, 18190, 322.1, 18268.7, 350.7, 18329.1, 388, 18367.1, 431.4)
 
-[node name="Collina10" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina10" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(19360, 478, 18840, 478, 18848.9, 415.9, 18874.8, 358, 18916.2, 308.3, 18970, 270.2, 19032.7, 246.2, 19100, 238, 19167.3, 246.2, 19230, 270.2, 19283.8, 308.3, 19325.2, 358, 19351.1, 415.9)
 
-[node name="Collina11" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina11" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(20520, 478, 19880, 478, 19890.9, 431.4, 19922.9, 388, 19973.7, 350.7, 20040, 322.1, 20117.2, 304.1, 20200, 298, 20282.8, 304.1, 20360, 322.1, 20426.3, 350.7, 20477.1, 388, 20509.1, 431.4)
 
-[node name="Collina12" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina12" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(21680, 478, 20920, 478, 20932.9, 415.9, 20970.9, 358, 21031.3, 308.3, 21110, 270.2, 21201.6, 246.2, 21300, 238, 21398.4, 246.2, 21490, 270.2, 21568.7, 308.3, 21629.1, 358, 21667.1, 415.9)
 
-[node name="Collina13" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Collina13" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -15
 color = Color(0.3, 0.7, 0.3, 1)
 polygon = PackedVector2Array(22660, 478, 22140, 478, 22148.9, 431.4, 22174.8, 388, 22216.2, 350.7, 22270, 322.1, 22332.7, 304.1, 22400, 298, 22467.3, 304.1, 22530, 322.1, 22583.8, 350.7, 22625.2, 388, 22651.1, 431.4)
 
-[node name="Nuvola1" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola1" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(9470, -480, 9464.7, -465.5, 9449.5, -453.1, 9426.8, -444.9, 9400, -442, 9373.2, -444.9, 9350.5, -453.1, 9335.3, -465.5, 9330, -480, 9335.3, -494.5, 9350.5, -506.9, 9373.2, -515.1, 9400, -518, 9426.8, -515.1, 9449.5, -506.9, 9464.7, -494.5)
 
-[node name="Nuvola2" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola2" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(9515, -475, 9510.8, -462.8, 9498.9, -452.4, 9481, -445.4, 9460, -443, 9439, -445.4, 9421.1, -452.4, 9409.2, -462.8, 9405, -475, 9409.2, -487.2, 9421.1, -497.6, 9439, -504.6, 9460, -507, 9481, -504.6, 9498.9, -497.6, 9510.8, -487.2)
 
-[node name="Nuvola3" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola3" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(10370, -390, 10364.7, -375.5, 10349.5, -363.1, 10326.8, -354.9, 10300, -352, 10273.2, -354.9, 10250.5, -363.1, 10235.3, -375.5, 10230, -390, 10235.3, -404.5, 10250.5, -416.9, 10273.2, -425.1, 10300, -428, 10326.8, -425.1, 10349.5, -416.9, 10364.7, -404.5)
 
-[node name="Nuvola4" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola4" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(10415, -385, 10410.8, -372.8, 10398.9, -362.4, 10381, -355.4, 10360, -353, 10339, -355.4, 10321.1, -362.4, 10309.2, -372.8, 10305, -385, 10309.2, -397.2, 10321.1, -407.6, 10339, -414.6, 10360, -417, 10381, -414.6, 10398.9, -407.6, 10410.8, -397.2)
 
-[node name="Nuvola5" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola5" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(11270, -300, 11264.7, -285.5, 11249.5, -273.1, 11226.8, -264.9, 11200, -262, 11173.2, -264.9, 11150.5, -273.1, 11135.3, -285.5, 11130, -300, 11135.3, -314.5, 11150.5, -326.9, 11173.2, -335.1, 11200, -338, 11226.8, -335.1, 11249.5, -326.9, 11264.7, -314.5)
 
-[node name="Nuvola6" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola6" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(11315, -295, 11310.8, -282.8, 11298.9, -272.4, 11281, -265.4, 11260, -263, 11239, -265.4, 11221.1, -272.4, 11209.2, -282.8, 11205, -295, 11209.2, -307.2, 11221.1, -317.6, 11239, -324.6, 11260, -327, 11281, -324.6, 11298.9, -317.6, 11310.8, -307.2)
 
-[node name="Nuvola7" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola7" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(12170, -480, 12164.7, -465.5, 12149.5, -453.1, 12126.8, -444.9, 12100, -442, 12073.2, -444.9, 12050.5, -453.1, 12035.3, -465.5, 12030, -480, 12035.3, -494.5, 12050.5, -506.9, 12073.2, -515.1, 12100, -518, 12126.8, -515.1, 12149.5, -506.9, 12164.7, -494.5)
 
-[node name="Nuvola8" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola8" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(12215, -475, 12210.8, -462.8, 12198.9, -452.4, 12181, -445.4, 12160, -443, 12139, -445.4, 12121.1, -452.4, 12109.2, -462.8, 12105, -475, 12109.2, -487.2, 12121.1, -497.6, 12139, -504.6, 12160, -507, 12181, -504.6, 12198.9, -497.6, 12210.8, -487.2)
 
-[node name="Nuvola9" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola9" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(13070, -390, 13064.7, -375.5, 13049.5, -363.1, 13026.8, -354.9, 13000, -352, 12973.2, -354.9, 12950.5, -363.1, 12935.3, -375.5, 12930, -390, 12935.3, -404.5, 12950.5, -416.9, 12973.2, -425.1, 13000, -428, 13026.8, -425.1, 13049.5, -416.9, 13064.7, -404.5)
 
-[node name="Nuvola10" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola10" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(13115, -385, 13110.8, -372.8, 13098.9, -362.4, 13081, -355.4, 13060, -353, 13039, -355.4, 13021.1, -362.4, 13009.2, -372.8, 13005, -385, 13009.2, -397.2, 13021.1, -407.6, 13039, -414.6, 13060, -417, 13081, -414.6, 13098.9, -407.6, 13110.8, -397.2)
 
-[node name="Nuvola11" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola11" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(13970, -300, 13964.7, -285.5, 13949.5, -273.1, 13926.8, -264.9, 13900, -262, 13873.2, -264.9, 13850.5, -273.1, 13835.3, -285.5, 13830, -300, 13835.3, -314.5, 13850.5, -326.9, 13873.2, -335.1, 13900, -338, 13926.8, -335.1, 13949.5, -326.9, 13964.7, -314.5)
 
-[node name="Nuvola12" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola12" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(14015, -295, 14010.8, -282.8, 13998.9, -272.4, 13981, -265.4, 13960, -263, 13939, -265.4, 13921.1, -272.4, 13909.2, -282.8, 13905, -295, 13909.2, -307.2, 13921.1, -317.6, 13939, -324.6, 13960, -327, 13981, -324.6, 13998.9, -317.6, 14010.8, -307.2)
 
-[node name="Nuvola13" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola13" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(14870, -480, 14864.7, -465.5, 14849.5, -453.1, 14826.8, -444.9, 14800, -442, 14773.2, -444.9, 14750.5, -453.1, 14735.3, -465.5, 14730, -480, 14735.3, -494.5, 14750.5, -506.9, 14773.2, -515.1, 14800, -518, 14826.8, -515.1, 14849.5, -506.9, 14864.7, -494.5)
 
-[node name="Nuvola14" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola14" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(14915, -475, 14910.8, -462.8, 14898.9, -452.4, 14881, -445.4, 14860, -443, 14839, -445.4, 14821.1, -452.4, 14809.2, -462.8, 14805, -475, 14809.2, -487.2, 14821.1, -497.6, 14839, -504.6, 14860, -507, 14881, -504.6, 14898.9, -497.6, 14910.8, -487.2)
 
-[node name="Nuvola15" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola15" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(15770, -390, 15764.7, -375.5, 15749.5, -363.1, 15726.8, -354.9, 15700, -352, 15673.2, -354.9, 15650.5, -363.1, 15635.3, -375.5, 15630, -390, 15635.3, -404.5, 15650.5, -416.9, 15673.2, -425.1, 15700, -428, 15726.8, -425.1, 15749.5, -416.9, 15764.7, -404.5)
 
-[node name="Nuvola16" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola16" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(15815, -385, 15810.8, -372.8, 15798.9, -362.4, 15781, -355.4, 15760, -353, 15739, -355.4, 15721.1, -362.4, 15709.2, -372.8, 15705, -385, 15709.2, -397.2, 15721.1, -407.6, 15739, -414.6, 15760, -417, 15781, -414.6, 15798.9, -407.6, 15810.8, -397.2)
 
-[node name="Nuvola17" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola17" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(16670, -300, 16664.7, -285.5, 16649.5, -273.1, 16626.8, -264.9, 16600, -262, 16573.2, -264.9, 16550.5, -273.1, 16535.3, -285.5, 16530, -300, 16535.3, -314.5, 16550.5, -326.9, 16573.2, -335.1, 16600, -338, 16626.8, -335.1, 16649.5, -326.9, 16664.7, -314.5)
 
-[node name="Nuvola18" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola18" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(16715, -295, 16710.8, -282.8, 16698.9, -272.4, 16681, -265.4, 16660, -263, 16639, -265.4, 16621.1, -272.4, 16609.2, -282.8, 16605, -295, 16609.2, -307.2, 16621.1, -317.6, 16639, -324.6, 16660, -327, 16681, -324.6, 16698.9, -317.6, 16710.8, -307.2)
 
-[node name="Nuvola19" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola19" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(17570, -480, 17564.7, -465.5, 17549.5, -453.1, 17526.8, -444.9, 17500, -442, 17473.2, -444.9, 17450.5, -453.1, 17435.3, -465.5, 17430, -480, 17435.3, -494.5, 17450.5, -506.9, 17473.2, -515.1, 17500, -518, 17526.8, -515.1, 17549.5, -506.9, 17564.7, -494.5)
 
-[node name="Nuvola20" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola20" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(17615, -475, 17610.8, -462.8, 17598.9, -452.4, 17581, -445.4, 17560, -443, 17539, -445.4, 17521.1, -452.4, 17509.2, -462.8, 17505, -475, 17509.2, -487.2, 17521.1, -497.6, 17539, -504.6, 17560, -507, 17581, -504.6, 17598.9, -497.6, 17610.8, -487.2)
 
-[node name="Nuvola21" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola21" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(18470, -390, 18464.7, -375.5, 18449.5, -363.1, 18426.8, -354.9, 18400, -352, 18373.2, -354.9, 18350.5, -363.1, 18335.3, -375.5, 18330, -390, 18335.3, -404.5, 18350.5, -416.9, 18373.2, -425.1, 18400, -428, 18426.8, -425.1, 18449.5, -416.9, 18464.7, -404.5)
 
-[node name="Nuvola22" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola22" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(18515, -385, 18510.8, -372.8, 18498.9, -362.4, 18481, -355.4, 18460, -353, 18439, -355.4, 18421.1, -362.4, 18409.2, -372.8, 18405, -385, 18409.2, -397.2, 18421.1, -407.6, 18439, -414.6, 18460, -417, 18481, -414.6, 18498.9, -407.6, 18510.8, -397.2)
 
-[node name="Nuvola23" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola23" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(19370, -300, 19364.7, -285.5, 19349.5, -273.1, 19326.8, -264.9, 19300, -262, 19273.2, -264.9, 19250.5, -273.1, 19235.3, -285.5, 19230, -300, 19235.3, -314.5, 19250.5, -326.9, 19273.2, -335.1, 19300, -338, 19326.8, -335.1, 19349.5, -326.9, 19364.7, -314.5)
 
-[node name="Nuvola24" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola24" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(19415, -295, 19410.8, -282.8, 19398.9, -272.4, 19381, -265.4, 19360, -263, 19339, -265.4, 19321.1, -272.4, 19309.2, -282.8, 19305, -295, 19309.2, -307.2, 19321.1, -317.6, 19339, -324.6, 19360, -327, 19381, -324.6, 19398.9, -317.6, 19410.8, -307.2)
 
-[node name="Nuvola25" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola25" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(20270, -480, 20264.7, -465.5, 20249.5, -453.1, 20226.8, -444.9, 20200, -442, 20173.2, -444.9, 20150.5, -453.1, 20135.3, -465.5, 20130, -480, 20135.3, -494.5, 20150.5, -506.9, 20173.2, -515.1, 20200, -518, 20226.8, -515.1, 20249.5, -506.9, 20264.7, -494.5)
 
-[node name="Nuvola26" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola26" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(20315, -475, 20310.8, -462.8, 20298.9, -452.4, 20281, -445.4, 20260, -443, 20239, -445.4, 20221.1, -452.4, 20209.2, -462.8, 20205, -475, 20209.2, -487.2, 20221.1, -497.6, 20239, -504.6, 20260, -507, 20281, -504.6, 20298.9, -497.6, 20310.8, -487.2)
 
-[node name="Nuvola27" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola27" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(21170, -390, 21164.7, -375.5, 21149.5, -363.1, 21126.8, -354.9, 21100, -352, 21073.2, -354.9, 21050.5, -363.1, 21035.3, -375.5, 21030, -390, 21035.3, -404.5, 21050.5, -416.9, 21073.2, -425.1, 21100, -428, 21126.8, -425.1, 21149.5, -416.9, 21164.7, -404.5)
 
-[node name="Nuvola28" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola28" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(21215, -385, 21210.8, -372.8, 21198.9, -362.4, 21181, -355.4, 21160, -353, 21139, -355.4, 21121.1, -362.4, 21109.2, -372.8, 21105, -385, 21109.2, -397.2, 21121.1, -407.6, 21139, -414.6, 21160, -417, 21181, -414.6, 21198.9, -407.6, 21210.8, -397.2)
 
-[node name="Nuvola29" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola29" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(22070, -300, 22064.7, -285.5, 22049.5, -273.1, 22026.8, -264.9, 22000, -262, 21973.2, -264.9, 21950.5, -273.1, 21935.3, -285.5, 21930, -300, 21935.3, -314.5, 21950.5, -326.9, 21973.2, -335.1, 22000, -338, 22026.8, -335.1, 22049.5, -326.9, 22064.7, -314.5)
 
-[node name="Nuvola30" type="Polygon2D" parent="Sezioni/2_Funghi"]
+[node name="Nuvola30" type="Polygon2D" parent="Sezioni/2_Super"]
 z_index = -14
 color = Color(1, 1, 1, 0.95)
 polygon = PackedVector2Array(22115, -295, 22110.8, -282.8, 22098.9, -272.4, 22081, -265.4, 22060, -263, 22039, -265.4, 22021.1, -272.4, 22009.2, -282.8, 22005, -295, 22009.2, -307.2, 22021.1, -317.6, 22039, -324.6, 22060, -327, 22081, -324.6, 22098.9, -317.6, 22110.8, -307.2)
 
-[node name="TuboVerde1" parent="Sezioni/2_Funghi" instance=ExtResource("17_tubo_verde")]
+[node name="TuboVerde1" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(11600, 478)
 
-[node name="TuboVerde2" parent="Sezioni/2_Funghi" instance=ExtResource("17_tubo_verde")]
+[node name="TuboVerde2" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(13900, 478)
 scale = Vector2(1, 1.25)
 
-[node name="TuboVerde3" parent="Sezioni/2_Funghi" instance=ExtResource("17_tubo_verde")]
+[node name="TuboVerde3" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(16300, 478)
 scale = Vector2(1, 0.85)
 
-[node name="TuboVerde4" parent="Sezioni/2_Funghi" instance=ExtResource("17_tubo_verde")]
+[node name="TuboVerde4" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(18600, 478)
 scale = Vector2(1, 1.15)
 
-[node name="TuboVerde5" parent="Sezioni/2_Funghi" instance=ExtResource("17_tubo_verde")]
+[node name="TuboVerde5" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(20800, 478)
 
-[node name="NemicoFungo1" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo1" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(11000, 450)
 
-[node name="NemicoFungo2" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo2" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(12400, 450)
 
-[node name="NemicoFungo3" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo3" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(13200, 450)
 
-[node name="NemicoFungo4" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo4" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(14700, 450)
 
-[node name="NemicoFungo5" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo5" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(15500, 450)
 
-[node name="NemicoFungo6" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo6" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(17200, 450)
 
-[node name="NemicoFungo7" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo7" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(18000, 450)
 
-[node name="NemicoFungo8" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo8" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(19400, 450)
 
-[node name="NemicoFungo9" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo9" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(20200, 450)
 
-[node name="NemicoFungo10" parent="Sezioni/2_Funghi" instance=ExtResource("14_nemico_fungo")]
+[node name="NemicoFungo10" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(21300, 450)
 
-[node name="CuboPunti1" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti1" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(10500, 228)
 
-[node name="Mattone1" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone1" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(12000, 228)
 
-[node name="CuboPunti2" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti2" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(12064, 228)
 
-[node name="Mattone2" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone2" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(12128, 228)
 
-[node name="CuboPunti3" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti3" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(12192, 228)
 
-[node name="Mattone3" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone3" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(12256, 228)
 
-[node name="CuboPunti4" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti4" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(14500, 228)
 
-[node name="CuboPunti5" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti5" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(14564, 228)
 
-[node name="Mattone4" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone4" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(15900, 228)
 
-[node name="CuboPunti6" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti6" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(15964, 228)
 
-[node name="Mattone5" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone5" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(16028, 228)
 
-[node name="CuboPunti7" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti7" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(17600, 228)
 
-[node name="Mattone6" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone6" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(17664, 228)
 
-[node name="CuboPunti8" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti8" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(17728, 228)
 
-[node name="Mattone7" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone7" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(19000, 228)
 
-[node name="CuboPunti9" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti9" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(19064, 228)
 
-[node name="CuboPunti10" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti10" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(19128, 228)
 
-[node name="Mattone8" parent="Sezioni/2_Funghi" instance=ExtResource("16_mattone")]
+[node name="Mattone8" parent="Sezioni/2_Super" instance=ExtResource("16_mattone")]
 position = Vector2(19192, 228)
 
-[node name="CuboPunti11" parent="Sezioni/2_Funghi" instance=ExtResource("15_cubo_punti")]
+[node name="CuboPunti11" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(21000, 228)
 
-[node name="Moneta25" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta25" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11250, 408)
 
-[node name="Moneta26" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta26" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11320, 323.147)
 
-[node name="Moneta27" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta27" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11390, 288)
 
-[node name="Moneta28" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta28" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11460, 323.147)
 
-[node name="Moneta29" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta29" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11530, 408)
 
-[node name="Moneta30" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta30" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12700, 408)
 
-[node name="Moneta31" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta31" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12770, 323.147)
 
-[node name="Moneta32" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta32" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12840, 288)
 
-[node name="Moneta33" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta33" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12910, 323.147)
 
-[node name="Moneta34" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta34" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12980, 408)
 
-[node name="Moneta35" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta35" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15000, 408)
 
-[node name="Moneta36" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta36" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15070, 323.147)
 
-[node name="Moneta37" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta37" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15140, 288)
 
-[node name="Moneta38" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta38" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15210, 323.147)
 
-[node name="Moneta39" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta39" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15280, 408)
 
-[node name="Moneta40" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta40" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(16800, 408)
 
-[node name="Moneta41" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta41" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(16870, 323.147)
 
-[node name="Moneta42" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta42" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(16940, 288)
 
-[node name="Moneta43" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta43" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(17010, 323.147)
 
-[node name="Moneta44" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta44" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(17080, 408)
 
-[node name="Moneta45" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta45" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18300, 408)
 
-[node name="Moneta46" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta46" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18370, 323.147)
 
-[node name="Moneta47" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta47" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18440, 288)
 
-[node name="Moneta48" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta48" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18510, 323.147)
 
-[node name="Moneta49" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta49" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18580, 408)
 
-[node name="Moneta50" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta50" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(19900, 408)
 
-[node name="Moneta51" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta51" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(19970, 323.147)
 
-[node name="Moneta52" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta52" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(20040, 288)
 
-[node name="Moneta53" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta53" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(20110, 323.147)
 
-[node name="Moneta54" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta54" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(20180, 408)
 
-[node name="Moneta55" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta55" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21600, 408)
 
-[node name="Moneta56" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta56" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21670, 323.147)
 
-[node name="Moneta57" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta57" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21740, 288)
 
-[node name="Moneta58" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta58" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21810, 323.147)
 
-[node name="Moneta59" parent="Sezioni/2_Funghi" instance=ExtResource("10_coin")]
+[node name="Moneta59" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21880, 408)
 
-[node name="ArrivoSala2" type="Marker2D" parent="Sezioni/2_Funghi"]
-position = Vector2(26150, 418)
+[node name="ArrivoSala2" type="Marker2D" parent="Sezioni/2_Super"]
+position = Vector2(26300, 418)
 
-[node name="CambioSezione2" parent="Sezioni/2_Funghi" node_paths=PackedStringArray("destinazione", "dissolvenza", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione2" parent="Sezioni/2_Super" node_paths=PackedStringArray("destinazione", "cabinato_uscita", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(22000, 478)
 titolo_sezione = "SALA GIOCHI"
 destinazione = NodePath("../ArrivoSala2")
-dissolvenza = NodePath("../../../Dissolvenza/Nero")
-etichetta_titolo = NodePath("../../../Dissolvenza/Titolo")
+cabinato_uscita = NodePath("../../3_SalaGiochi/CabinatoUscitaSuper")
+colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
+etichetta_titolo = NodePath("../../../Passaggio/Titolo")
 
 [node name="3_SalaGiochi" type="Node2D" parent="Sezioni"]
+
+[node name="CabinatoSfondo11" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
+modulate = Color(0.65, 0.65, 0.75, 1)
+z_index = -10
+position = Vector2(26750, 478)
+scale = Vector2(0.8, 0.8)
+nome = "SPACE"
 
 [node name="CabinatoSfondo12" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(26300, 478)
-scale = Vector2(0.8, 0.8)
-nome = "SPACE"
-
-[node name="CabinatoSfondo13" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
-position = Vector2(26820, 478)
+position = Vector2(27270, 478)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
-[node name="CabinatoSfondo14" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo13" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(27340, 478)
+position = Vector2(27790, 478)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
-[node name="CabinatoSfondo15" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo14" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(27860, 478)
+position = Vector2(28310, 478)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
 
-[node name="CabinatoSfondo16" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
-position = Vector2(28380, 478)
-scale = Vector2(0.8, 0.8)
-nome = "PINBALL"
-colore_schermo = Color(1, 0.4, 0.2, 1)
-colore_insegna = Color(0.3, 0.9, 0.4, 1)
-
-[node name="NeonAlto2" type="Polygon2D" parent="Sezioni/3_SalaGiochi"]
+[node name="NeonStrisciaAlta2" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(1, 0.2, 0.8, 0.8)
-polygon = PackedVector2Array(24500, -420, 30500, -420, 30500, -405, 24500, -405)
+position = Vector2(27500, -200)
+larghezza = 6000.0
+spessore = 5.0
+alone = 0.5
 
-[node name="NeonBasso2" type="Polygon2D" parent="Sezioni/3_SalaGiochi"]
+[node name="NeonStrisciaBassa2" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(0.2, 0.9, 1, 0.8)
-polygon = PackedVector2Array(24500, -380, 30500, -380, 30500, -370, 24500, -370)
+position = Vector2(27500, -170)
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 6000.0
+spessore = 4.0
+alone = 0.4
+sfasamento = 1.5
+
+[node name="LuceNeon11" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(27010, 20)
+forma = 5
+larghezza = 110.0
+altezza = 110.0
+
+[node name="InsegnaNeon6" parent="Sezioni/3_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(27270, -90)
+colore = Color(1, 0.85, 0.2, 1)
+dimensione = 34
+sfarfallio = true
+
+[node name="LuceNeon12" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(27530, 20)
+forma = 4
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 150.0
+altezza = 80.0
+sfasamento = 0.9
+
+[node name="LuceNeon13" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(28050, 20)
+forma = 6
+colore = Color(1, 0.85, 0.2, 1)
+larghezza = 70.0
+sfarfallio = true
+sfasamento = 1.8
+
+[node name="InsegnaNeon7" parent="Sezioni/3_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(28310, -90)
+testo = "HIGH SCORE"
+colore = Color(0.65, 0.4, 1, 1)
+dimensione = 34
+sfasamento = 1.4
+
+[node name="LuceNeon14" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(28570, 20)
+forma = 2
+colore = Color(0.5, 1, 0.3, 1)
+larghezza = 120.0
+sfasamento = 2.7
+
+[node name="NeonPavimento2" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+z_index = 2
+position = Vector2(27500, 508)
+colore = Color(0.9, 0.2, 0.75, 1)
+larghezza = 6000.0
+spessore = 4.0
+alone = 0.35
+pulsazione = false
+
+[node name="CabinatoUscitaSuper" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
+position = Vector2(26300, 478)
+scale = Vector2(1.15, 1.15)
+nome = "SUPER"
+colore_schermo = Color(0.42, 0.65, 1, 1)
+colore_insegna = Color(0.9, 0.2, 0.2, 1)
 
 [node name="Moneta60" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(26500, 408)
@@ -962,610 +1136,666 @@ position = Vector2(28240, 408)
 [node name="SecchioPopcorn4" parent="Sezioni/3_SalaGiochi" instance=ExtResource("21_secchio_popc")]
 position = Vector2(27700, 478)
 
-[node name="CabinatoIngresso2" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSonica" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(29000, 478)
 scale = Vector2(1.15, 1.15)
-nome = "TURBO"
-colore_schermo = Color(0.2, 0.5, 1, 1)
+nome = "SONICA"
+colore_schermo = Color(0.2, 0.55, 0.95, 1)
 colore_insegna = Color(1, 0.85, 0.1, 1)
 
-[node name="ArrivoTurbo" type="Marker2D" parent="Sezioni/3_SalaGiochi"]
+[node name="ArrivoSonica" type="Marker2D" parent="Sezioni/3_SalaGiochi"]
 position = Vector2(33150, 418)
 
-[node name="CambioSezione3" parent="Sezioni/3_SalaGiochi" node_paths=PackedStringArray("destinazione", "dissolvenza", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
-position = Vector2(29000, 478)
+[node name="CambioSezione3" parent="Sezioni/3_SalaGiochi" node_paths=PackedStringArray("destinazione", "cabinato_ingresso", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+position = Vector2(28860, 478)
 modalita = 2
-velocita_corsa = 750
-titolo_sezione = "TURBO RICCIO"
-destinazione = NodePath("../ArrivoTurbo")
-dissolvenza = NodePath("../../../Dissolvenza/Nero")
-etichetta_titolo = NodePath("../../../Dissolvenza/Titolo")
+titolo_sezione = "SONICA"
+destinazione = NodePath("../ArrivoSonica")
+cabinato_ingresso = NodePath("../CabinatoSonica")
+colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
+etichetta_titolo = NodePath("../../../Passaggio/Titolo")
 
-[node name="4_Turbo" type="Node2D" parent="Sezioni"]
+[node name="4_Sonica" type="Node2D" parent="Sezioni"]
 
-[node name="Collina14" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina14" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(32580, 478, 31820, 478, 31832.9, 399.3, 31870.9, 326, 31931.3, 263, 32010, 214.7, 32101.6, 184.4, 32200, 174, 32298.4, 184.4, 32390, 214.7, 32468.7, 263, 32529.1, 326, 32567.1, 399.3)
 
-[node name="Striscia1" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia1" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(31852.1, 388, 32547.9, 388, 32547.9, 402, 31852.1, 402)
 
-[node name="Striscia2" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia2" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(31890.9, 312, 32509.1, 312, 32509.1, 326, 31890.9, 326)
 
-[node name="Striscia3" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia3" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(31968.7, 236, 32431.3, 236, 32431.3, 250, 31968.7, 250)
 
-[node name="Collina15" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina15" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(34070, 478, 33130, 478, 33146, 380.7, 33193, 290, 33267.7, 212.1, 33365, 152.4, 33478.4, 114.8, 33600, 102, 33721.6, 114.8, 33835, 152.4, 33932.3, 212.1, 34007, 290, 34054, 380.7)
 
-[node name="Striscia4" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia4" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(33164.9, 370, 34035.1, 370, 34035.1, 384, 33164.9, 384)
 
-[node name="Striscia5" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia5" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(33213, 276, 33987, 276, 33987, 290, 33213, 290)
 
-[node name="Striscia6" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia6" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(33309.1, 182, 33890.9, 182, 33890.9, 196, 33309.1, 196)
 
-[node name="Collina16" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina16" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(35560, 478, 34440, 478, 34459.1, 362, 34515, 254, 34604, 161.2, 34720, 90, 34855.1, 45.3, 35000, 30, 35144.9, 45.3, 35280, 90, 35396, 161.2, 35485, 254, 35540.9, 362)
 
-[node name="Striscia7" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia7" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(34477.8, 352, 35522.2, 352, 35522.2, 366, 34477.8, 366)
 
-[node name="Striscia8" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia8" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(34535, 240, 35465, 240, 35465, 254, 34535, 254)
 
-[node name="Striscia9" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia9" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(34649.6, 128, 35350.4, 128, 35350.4, 142, 34649.6, 142)
 
-[node name="Collina17" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina17" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(36780, 478, 36020, 478, 36032.9, 399.3, 36070.9, 326, 36131.3, 263, 36210, 214.7, 36301.6, 184.4, 36400, 174, 36498.4, 184.4, 36590, 214.7, 36668.7, 263, 36729.1, 326, 36767.1, 399.3)
 
-[node name="Striscia10" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia10" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(36052.1, 388, 36747.9, 388, 36747.9, 402, 36052.1, 402)
 
-[node name="Striscia11" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia11" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(36090.9, 312, 36709.1, 312, 36709.1, 326, 36090.9, 326)
 
-[node name="Striscia12" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia12" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(36168.7, 236, 36631.3, 236, 36631.3, 250, 36168.7, 250)
 
-[node name="Collina18" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina18" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(38270, 478, 37330, 478, 37346, 380.7, 37393, 290, 37467.7, 212.1, 37565, 152.4, 37678.4, 114.8, 37800, 102, 37921.6, 114.8, 38035, 152.4, 38132.3, 212.1, 38207, 290, 38254, 380.7)
 
-[node name="Striscia13" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia13" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(37364.9, 370, 38235.1, 370, 38235.1, 384, 37364.9, 384)
 
-[node name="Striscia14" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia14" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(37413, 276, 38187, 276, 38187, 290, 37413, 290)
 
-[node name="Striscia15" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia15" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(37509.1, 182, 38090.9, 182, 38090.9, 196, 37509.1, 196)
 
-[node name="Collina19" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina19" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(39760, 478, 38640, 478, 38659.1, 362, 38715, 254, 38804, 161.2, 38920, 90, 39055.1, 45.3, 39200, 30, 39344.9, 45.3, 39480, 90, 39596, 161.2, 39685, 254, 39740.9, 362)
 
-[node name="Striscia16" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia16" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(38677.8, 352, 39722.2, 352, 39722.2, 366, 38677.8, 366)
 
-[node name="Striscia17" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia17" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(38735, 240, 39665, 240, 39665, 254, 38735, 254)
 
-[node name="Striscia18" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia18" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(38849.6, 128, 39550.4, 128, 39550.4, 142, 38849.6, 142)
 
-[node name="Collina20" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina20" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(40980, 478, 40220, 478, 40232.9, 399.3, 40270.9, 326, 40331.3, 263, 40410, 214.7, 40501.6, 184.4, 40600, 174, 40698.4, 184.4, 40790, 214.7, 40868.7, 263, 40929.1, 326, 40967.1, 399.3)
 
-[node name="Striscia19" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia19" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(40252.1, 388, 40947.9, 388, 40947.9, 402, 40252.1, 402)
 
-[node name="Striscia20" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia20" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(40290.9, 312, 40909.1, 312, 40909.1, 326, 40290.9, 326)
 
-[node name="Striscia21" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia21" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(40368.7, 236, 40831.3, 236, 40831.3, 250, 40368.7, 250)
 
-[node name="Collina21" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina21" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(42470, 478, 41530, 478, 41546, 380.7, 41593, 290, 41667.7, 212.1, 41765, 152.4, 41878.4, 114.8, 42000, 102, 42121.6, 114.8, 42235, 152.4, 42332.3, 212.1, 42407, 290, 42454, 380.7)
 
-[node name="Striscia22" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia22" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(41564.9, 370, 42435.1, 370, 42435.1, 384, 41564.9, 384)
 
-[node name="Striscia23" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia23" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(41613, 276, 42387, 276, 42387, 290, 41613, 290)
 
-[node name="Striscia24" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia24" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(41709.1, 182, 42290.9, 182, 42290.9, 196, 41709.1, 196)
 
-[node name="Collina22" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina22" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(43960, 478, 42840, 478, 42859.1, 362, 42915, 254, 43004, 161.2, 43120, 90, 43255.1, 45.3, 43400, 30, 43544.9, 45.3, 43680, 90, 43796, 161.2, 43885, 254, 43940.9, 362)
 
-[node name="Striscia25" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia25" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(42877.8, 352, 43922.2, 352, 43922.2, 366, 42877.8, 366)
 
-[node name="Striscia26" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia26" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(42935, 240, 43865, 240, 43865, 254, 42935, 254)
 
-[node name="Striscia27" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia27" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(43049.6, 128, 43750.4, 128, 43750.4, 142, 43049.6, 142)
 
-[node name="Collina23" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina23" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(45180, 478, 44420, 478, 44432.9, 399.3, 44470.9, 326, 44531.3, 263, 44610, 214.7, 44701.6, 184.4, 44800, 174, 44898.4, 184.4, 44990, 214.7, 45068.7, 263, 45129.1, 326, 45167.1, 399.3)
 
-[node name="Striscia28" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia28" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(44452.1, 388, 45147.9, 388, 45147.9, 402, 44452.1, 402)
 
-[node name="Striscia29" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia29" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(44490.9, 312, 45109.1, 312, 45109.1, 326, 44490.9, 326)
 
-[node name="Striscia30" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia30" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(44568.7, 236, 45031.3, 236, 45031.3, 250, 44568.7, 250)
 
-[node name="Collina24" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina24" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(46670, 478, 45730, 478, 45746, 380.7, 45793, 290, 45867.7, 212.1, 45965, 152.4, 46078.4, 114.8, 46200, 102, 46321.6, 114.8, 46435, 152.4, 46532.3, 212.1, 46607, 290, 46654, 380.7)
 
-[node name="Striscia31" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia31" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(45764.9, 370, 46635.1, 370, 46635.1, 384, 45764.9, 384)
 
-[node name="Striscia32" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia32" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(45813, 276, 46587, 276, 46587, 290, 45813, 290)
 
-[node name="Striscia33" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia33" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(45909.1, 182, 46490.9, 182, 46490.9, 196, 45909.1, 196)
 
-[node name="Collina25" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina25" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(48160, 478, 47040, 478, 47059.1, 362, 47115, 254, 47204, 161.2, 47320, 90, 47455.1, 45.3, 47600, 30, 47744.9, 45.3, 47880, 90, 47996, 161.2, 48085, 254, 48140.9, 362)
 
-[node name="Striscia34" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia34" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(47077.8, 352, 48122.2, 352, 48122.2, 366, 47077.8, 366)
 
-[node name="Striscia35" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia35" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(47135, 240, 48065, 240, 48065, 254, 47135, 254)
 
-[node name="Striscia36" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia36" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(47249.6, 128, 47950.4, 128, 47950.4, 142, 47249.6, 142)
 
-[node name="Collina26" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina26" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(49380, 478, 48620, 478, 48632.9, 399.3, 48670.9, 326, 48731.3, 263, 48810, 214.7, 48901.6, 184.4, 49000, 174, 49098.4, 184.4, 49190, 214.7, 49268.7, 263, 49329.1, 326, 49367.1, 399.3)
 
-[node name="Striscia37" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia37" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(48652.1, 388, 49347.9, 388, 49347.9, 402, 48652.1, 402)
 
-[node name="Striscia38" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia38" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(48690.9, 312, 49309.1, 312, 49309.1, 326, 48690.9, 326)
 
-[node name="Striscia39" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia39" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(48768.7, 236, 49231.3, 236, 49231.3, 250, 48768.7, 250)
 
-[node name="Collina27" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina27" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(50870, 478, 49930, 478, 49946, 380.7, 49993, 290, 50067.7, 212.1, 50165, 152.4, 50278.4, 114.8, 50400, 102, 50521.6, 114.8, 50635, 152.4, 50732.3, 212.1, 50807, 290, 50854, 380.7)
 
-[node name="Striscia40" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia40" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(49964.9, 370, 50835.1, 370, 50835.1, 384, 49964.9, 384)
 
-[node name="Striscia41" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia41" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(50013, 276, 50787, 276, 50787, 290, 50013, 290)
 
-[node name="Striscia42" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia42" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(50109.1, 182, 50690.9, 182, 50690.9, 196, 50109.1, 196)
 
-[node name="Collina28" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina28" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(52360, 478, 51240, 478, 51259.1, 362, 51315, 254, 51404, 161.2, 51520, 90, 51655.1, 45.3, 51800, 30, 51944.9, 45.3, 52080, 90, 52196, 161.2, 52285, 254, 52340.9, 362)
 
-[node name="Striscia43" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia43" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(51277.8, 352, 52322.2, 352, 52322.2, 366, 51277.8, 366)
 
-[node name="Striscia44" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia44" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(51335, 240, 52265, 240, 52265, 254, 51335, 254)
 
-[node name="Striscia45" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia45" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(51449.6, 128, 52150.4, 128, 52150.4, 142, 51449.6, 142)
 
-[node name="Collina29" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Collina29" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -15
 color = Color(0.15, 0.6, 0.25, 1)
 polygon = PackedVector2Array(53580, 478, 52820, 478, 52832.9, 399.3, 52870.9, 326, 52931.3, 263, 53010, 214.7, 53101.6, 184.4, 53200, 174, 53298.4, 184.4, 53390, 214.7, 53468.7, 263, 53529.1, 326, 53567.1, 399.3)
 
-[node name="Striscia46" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia46" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(52852.1, 388, 53547.9, 388, 53547.9, 402, 52852.1, 402)
 
-[node name="Striscia47" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia47" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(52890.9, 312, 53509.1, 312, 53509.1, 326, 52890.9, 326)
 
-[node name="Striscia48" type="Polygon2D" parent="Sezioni/4_Turbo"]
+[node name="Striscia48" type="Polygon2D" parent="Sezioni/4_Sonica"]
 z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(52968.7, 236, 53431.3, 236, 53431.3, 250, 52968.7, 250)
 
-[node name="GiroDellaMorte1" parent="Sezioni/4_Turbo" instance=ExtResource("18_giro_della_m")]
+[node name="GiroDellaMorte1" parent="Sezioni/4_Sonica" instance=ExtResource("18_giro_della_m")]
 position = Vector2(35800, 158)
 
-[node name="Moneta69" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta69" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(34900, 408)
 
-[node name="Moneta70" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta70" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(34990, 408)
 
-[node name="Moneta71" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta71" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(35080, 408)
 
-[node name="Moneta72" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta72" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(35170, 408)
 
-[node name="GiroDellaMorte2" parent="Sezioni/4_Turbo" instance=ExtResource("18_giro_della_m")]
+[node name="GiroDellaMorte2" parent="Sezioni/4_Sonica" instance=ExtResource("18_giro_della_m")]
 position = Vector2(42300, 158)
 
-[node name="Moneta73" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta73" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41400, 408)
 
-[node name="Moneta74" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta74" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41490, 408)
 
-[node name="Moneta75" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta75" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41580, 408)
 
-[node name="Moneta76" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta76" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41670, 408)
 
-[node name="GiroDellaMorte3" parent="Sezioni/4_Turbo" instance=ExtResource("18_giro_della_m")]
+[node name="GiroDellaMorte3" parent="Sezioni/4_Sonica" instance=ExtResource("18_giro_della_m")]
 position = Vector2(48600, 158)
 
-[node name="Moneta77" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta77" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47700, 408)
 
-[node name="Moneta78" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta78" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47790, 408)
 
-[node name="Moneta79" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta79" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47880, 408)
 
-[node name="Moneta80" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta80" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47970, 408)
 
-[node name="Spuntoni1" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni1" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(34700, 478)
 
-[node name="Spuntoni2" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni2" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(40600, 478)
 
-[node name="Spuntoni3" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni3" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(46600, 478)
 
-[node name="Spuntoni4" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni4" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(51400, 478)
 
-[node name="RampaSalto1" parent="Sezioni/4_Turbo" instance=ExtResource("19_rampa_salto")]
+[node name="RampaSalto1" parent="Sezioni/4_Sonica" instance=ExtResource("19_rampa_salto")]
 position = Vector2(37900, 478)
 
-[node name="Spuntoni5" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni5" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(38350, 478)
 
-[node name="Spuntoni6" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni6" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(38510, 478)
 
-[node name="Spuntoni7" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni7" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(38670, 478)
 
-[node name="Spuntoni8" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni8" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(38830, 478)
 
-[node name="Moneta81" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta81" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38150, 358)
 
-[node name="Moneta82" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta82" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38300, 208)
 
-[node name="Moneta83" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta83" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38450, 98.1924)
 
-[node name="Moneta84" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta84" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38600, 58)
 
-[node name="Moneta85" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta85" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38750, 98.1924)
 
-[node name="Moneta86" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta86" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38900, 208)
 
-[node name="Moneta87" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta87" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39050, 358)
 
-[node name="RampaSalto2" parent="Sezioni/4_Turbo" instance=ExtResource("19_rampa_salto")]
+[node name="RampaSalto2" parent="Sezioni/4_Sonica" instance=ExtResource("19_rampa_salto")]
 position = Vector2(44300, 478)
 
-[node name="Spuntoni9" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni9" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(44750, 478)
 
-[node name="Spuntoni10" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni10" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(44910, 478)
 
-[node name="Spuntoni11" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni11" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(45070, 478)
 
-[node name="Spuntoni12" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni12" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(45230, 478)
 
-[node name="Moneta88" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta88" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(44550, 358)
 
-[node name="Moneta89" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta89" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(44700, 208)
 
-[node name="Moneta90" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta90" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(44850, 98.1924)
 
-[node name="Moneta91" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta91" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45000, 58)
 
-[node name="Moneta92" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta92" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45150, 98.1924)
 
-[node name="Moneta93" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta93" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45300, 208)
 
-[node name="Moneta94" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta94" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45450, 358)
 
-[node name="RampaSalto3" parent="Sezioni/4_Turbo" instance=ExtResource("19_rampa_salto")]
+[node name="RampaSalto3" parent="Sezioni/4_Sonica" instance=ExtResource("19_rampa_salto")]
 position = Vector2(50000, 478)
 
-[node name="Spuntoni13" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni13" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(50450, 478)
 
-[node name="Spuntoni14" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni14" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(50610, 478)
 
-[node name="Spuntoni15" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni15" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(50770, 478)
 
-[node name="Spuntoni16" parent="Sezioni/4_Turbo" instance=ExtResource("20_spuntoni")]
+[node name="Spuntoni16" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(50930, 478)
 
-[node name="Moneta95" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta95" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50250, 358)
 
-[node name="Moneta96" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta96" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50400, 208)
 
-[node name="Moneta97" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta97" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50550, 98.1924)
 
-[node name="Moneta98" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta98" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50700, 58)
 
-[node name="Moneta99" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta99" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50850, 98.1924)
 
-[node name="Moneta100" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta100" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(51000, 208)
 
-[node name="Moneta101" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta101" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(51150, 358)
 
-[node name="Moneta102" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta102" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38900, 408)
 
-[node name="Moneta103" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta103" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39000, 408)
 
-[node name="Moneta104" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta104" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39100, 408)
 
-[node name="Moneta105" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta105" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39200, 408)
 
-[node name="Moneta106" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta106" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39300, 408)
 
-[node name="Moneta107" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta107" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39400, 408)
 
-[node name="Moneta108" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta108" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45500, 408)
 
-[node name="Moneta109" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta109" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45600, 408)
 
-[node name="Moneta110" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta110" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45700, 408)
 
-[node name="Moneta111" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta111" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45800, 408)
 
-[node name="Moneta112" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta112" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45900, 408)
 
-[node name="Moneta113" parent="Sezioni/4_Turbo" instance=ExtResource("10_coin")]
+[node name="Moneta113" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(46000, 408)
 
-[node name="ArrivoSala3" type="Marker2D" parent="Sezioni/4_Turbo"]
-position = Vector2(56650, 418)
+[node name="ArrivoSala3" type="Marker2D" parent="Sezioni/4_Sonica"]
+position = Vector2(56800, 418)
 
-[node name="CambioSezione4" parent="Sezioni/4_Turbo" node_paths=PackedStringArray("destinazione", "dissolvenza", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione4" parent="Sezioni/4_Sonica" node_paths=PackedStringArray("destinazione", "cabinato_uscita", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(52500, 478)
 titolo_sezione = "SALA GIOCHI"
 destinazione = NodePath("../ArrivoSala3")
-dissolvenza = NodePath("../../../Dissolvenza/Nero")
-etichetta_titolo = NodePath("../../../Dissolvenza/Titolo")
+cabinato_uscita = NodePath("../../5_SalaGiochi/CabinatoUscitaSonica")
+colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
+etichetta_titolo = NodePath("../../../Passaggio/Titolo")
 
 [node name="5_SalaGiochi" type="Node2D" parent="Sezioni"]
 
-[node name="CabinatoSfondo17" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo15" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(56800, 478)
+position = Vector2(57250, 478)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
 
-[node name="CabinatoSfondo18" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo16" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(57320, 478)
+position = Vector2(57770, 478)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
-[node name="CabinatoSfondo19" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo17" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(57840, 478)
+position = Vector2(58290, 478)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
-[node name="CabinatoSfondo20" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo18" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(58360, 478)
+position = Vector2(58810, 478)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
 
-[node name="CabinatoSfondo21" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
-position = Vector2(58880, 478)
-scale = Vector2(0.8, 0.8)
-nome = "PINBALL"
-colore_schermo = Color(1, 0.4, 0.2, 1)
-colore_insegna = Color(0.3, 0.9, 0.4, 1)
-
-[node name="NeonAlto3" type="Polygon2D" parent="Sezioni/5_SalaGiochi"]
+[node name="NeonStrisciaAlta3" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(1, 0.2, 0.8, 0.8)
-polygon = PackedVector2Array(55000, -420, 61000, -420, 61000, -405, 55000, -405)
+position = Vector2(58000, -200)
+larghezza = 6000.0
+spessore = 5.0
+alone = 0.5
 
-[node name="NeonBasso3" type="Polygon2D" parent="Sezioni/5_SalaGiochi"]
+[node name="NeonStrisciaBassa3" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(0.2, 0.9, 1, 0.8)
-polygon = PackedVector2Array(55000, -380, 61000, -380, 61000, -370, 55000, -370)
+position = Vector2(58000, -170)
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 6000.0
+spessore = 4.0
+alone = 0.4
+sfasamento = 1.5
+
+[node name="LuceNeon15" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(57510, 20)
+forma = 5
+larghezza = 110.0
+altezza = 110.0
+
+[node name="InsegnaNeon8" parent="Sezioni/5_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(57770, -90)
+colore = Color(1, 0.85, 0.2, 1)
+dimensione = 34
+sfarfallio = true
+
+[node name="LuceNeon16" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(58030, 20)
+forma = 4
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 150.0
+altezza = 80.0
+sfasamento = 0.9
+
+[node name="LuceNeon17" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(58550, 20)
+forma = 6
+colore = Color(1, 0.85, 0.2, 1)
+larghezza = 70.0
+sfarfallio = true
+sfasamento = 1.8
+
+[node name="InsegnaNeon9" parent="Sezioni/5_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(58810, -90)
+testo = "HIGH SCORE"
+colore = Color(0.65, 0.4, 1, 1)
+dimensione = 34
+sfasamento = 1.4
+
+[node name="LuceNeon18" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(59070, 20)
+forma = 2
+colore = Color(0.5, 1, 0.3, 1)
+larghezza = 120.0
+sfasamento = 2.7
+
+[node name="NeonPavimento3" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+z_index = 2
+position = Vector2(58000, 508)
+colore = Color(0.9, 0.2, 0.75, 1)
+larghezza = 6000.0
+spessore = 4.0
+alone = 0.35
+pulsazione = false
+
+[node name="CabinatoUscitaSonica" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
+position = Vector2(56800, 478)
+scale = Vector2(1.15, 1.15)
+nome = "SONICA"
+colore_schermo = Color(0.2, 0.55, 0.95, 1)
+colore_insegna = Color(1, 0.85, 0.1, 1)
 
 [node name="Moneta114" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(57000, 408)
@@ -1597,475 +1827,532 @@ position = Vector2(58740, 408)
 [node name="SecchioPopcorn5" parent="Sezioni/5_SalaGiochi" instance=ExtResource("21_secchio_popc")]
 position = Vector2(58200, 478)
 
-[node name="CabinatoIngresso3" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoFlappyBass" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(59500, 478)
 scale = Vector2(1.15, 1.15)
-nome = "VOLO"
-colore_schermo = Color(0.6, 0.9, 1, 1)
+nome = "FLAPPY BASS"
+colore_schermo = Color(0.45, 0.78, 0.85, 1)
 colore_insegna = Color(0.3, 0.85, 0.3, 1)
 
-[node name="ArrivoVolo" type="Marker2D" parent="Sezioni/5_SalaGiochi"]
+[node name="ArrivoFlappyBass" type="Marker2D" parent="Sezioni/5_SalaGiochi"]
 position = Vector2(63650, 418)
 
-[node name="CambioSezione5" parent="Sezioni/5_SalaGiochi" node_paths=PackedStringArray("destinazione", "dissolvenza", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
-position = Vector2(59500, 478)
+[node name="CambioSezione5" parent="Sezioni/5_SalaGiochi" node_paths=PackedStringArray("destinazione", "cabinato_ingresso", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+position = Vector2(59360, 478)
 modalita = 3
-titolo_sezione = "VOLO PIXEL"
-destinazione = NodePath("../ArrivoVolo")
-dissolvenza = NodePath("../../../Dissolvenza/Nero")
-etichetta_titolo = NodePath("../../../Dissolvenza/Titolo")
+titolo_sezione = "FLAPPY BASS"
+destinazione = NodePath("../ArrivoFlappyBass")
+cabinato_ingresso = NodePath("../CabinatoFlappyBass")
+colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
+etichetta_titolo = NodePath("../../../Passaggio/Titolo")
 
-[node name="6_Volo" type="Node2D" parent="Sezioni"]
+[node name="6_FlappyBass" type="Node2D" parent="Sezioni"]
 
-[node name="Soffitto" type="StaticBody2D" parent="Sezioni/6_Volo"]
+[node name="Soffitto" type="StaticBody2D" parent="Sezioni/6_FlappyBass"]
 position = Vector2(68000, -720)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sezioni/6_Volo/Soffitto"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sezioni/6_FlappyBass/Soffitto"]
 shape = SubResource("RectangleShape2D_2")
 
-[node name="Grafica" type="Polygon2D" parent="Sezioni/6_Volo/Soffitto"]
+[node name="Grafica" type="Polygon2D" parent="Sezioni/6_FlappyBass/Soffitto"]
 z_index = 1
 color = Color(0.3, 0.55, 0.2, 1)
 polygon = PackedVector2Array(-6400, -1400, 6400, -1400, 6400, 100, -6400, 100)
 
-[node name="Nuvola31" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola31" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(62980, -300, 62973.9, -284.7, 62956.6, -271.7, 62930.6, -263, 62900, -260, 62869.4, -263, 62843.4, -271.7, 62826.1, -284.7, 62820, -300, 62826.1, -315.3, 62843.4, -328.3, 62869.4, -337, 62900, -340, 62930.6, -337, 62956.6, -328.3, 62973.9, -315.3)
 
-[node name="Nuvola32" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola32" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(63680, -163, 63673.9, -147.7, 63656.6, -134.7, 63630.6, -126, 63600, -123, 63569.4, -126, 63543.4, -134.7, 63526.1, -147.7, 63520, -163, 63526.1, -178.3, 63543.4, -191.3, 63569.4, -200, 63600, -203, 63630.6, -200, 63656.6, -191.3, 63673.9, -178.3)
 
-[node name="Nuvola33" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola33" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(64380, -26, 64373.9, -10.7, 64356.6, 2.3, 64330.6, 11, 64300, 14, 64269.4, 11, 64243.4, 2.3, 64226.1, -10.7, 64220, -26, 64226.1, -41.3, 64243.4, -54.3, 64269.4, -63, 64300, -66, 64330.6, -63, 64356.6, -54.3, 64373.9, -41.3)
 
-[node name="Nuvola34" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola34" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(65080, -289, 65073.9, -273.7, 65056.6, -260.7, 65030.6, -252, 65000, -249, 64969.4, -252, 64943.4, -260.7, 64926.1, -273.7, 64920, -289, 64926.1, -304.3, 64943.4, -317.3, 64969.4, -326, 65000, -329, 65030.6, -326, 65056.6, -317.3, 65073.9, -304.3)
 
-[node name="Nuvola35" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola35" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(65780, -152, 65773.9, -136.7, 65756.6, -123.7, 65730.6, -115, 65700, -112, 65669.4, -115, 65643.4, -123.7, 65626.1, -136.7, 65620, -152, 65626.1, -167.3, 65643.4, -180.3, 65669.4, -189, 65700, -192, 65730.6, -189, 65756.6, -180.3, 65773.9, -167.3)
 
-[node name="Nuvola36" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola36" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(66480, -15, 66473.9, 0.3, 66456.6, 13.3, 66430.6, 22, 66400, 25, 66369.4, 22, 66343.4, 13.3, 66326.1, 0.3, 66320, -15, 66326.1, -30.3, 66343.4, -43.3, 66369.4, -52, 66400, -55, 66430.6, -52, 66456.6, -43.3, 66473.9, -30.3)
 
-[node name="Nuvola37" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola37" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(67180, -278, 67173.9, -262.7, 67156.6, -249.7, 67130.6, -241, 67100, -238, 67069.4, -241, 67043.4, -249.7, 67026.1, -262.7, 67020, -278, 67026.1, -293.3, 67043.4, -306.3, 67069.4, -315, 67100, -318, 67130.6, -315, 67156.6, -306.3, 67173.9, -293.3)
 
-[node name="Nuvola38" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola38" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(67880, -141, 67873.9, -125.7, 67856.6, -112.7, 67830.6, -104, 67800, -101, 67769.4, -104, 67743.4, -112.7, 67726.1, -125.7, 67720, -141, 67726.1, -156.3, 67743.4, -169.3, 67769.4, -178, 67800, -181, 67830.6, -178, 67856.6, -169.3, 67873.9, -156.3)
 
-[node name="Nuvola39" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola39" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(68580, -4, 68573.9, 11.3, 68556.6, 24.3, 68530.6, 33, 68500, 36, 68469.4, 33, 68443.4, 24.3, 68426.1, 11.3, 68420, -4, 68426.1, -19.3, 68443.4, -32.3, 68469.4, -41, 68500, -44, 68530.6, -41, 68556.6, -32.3, 68573.9, -19.3)
 
-[node name="Nuvola40" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola40" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(69280, -267, 69273.9, -251.7, 69256.6, -238.7, 69230.6, -230, 69200, -227, 69169.4, -230, 69143.4, -238.7, 69126.1, -251.7, 69120, -267, 69126.1, -282.3, 69143.4, -295.3, 69169.4, -304, 69200, -307, 69230.6, -304, 69256.6, -295.3, 69273.9, -282.3)
 
-[node name="Nuvola41" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola41" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(69980, -130, 69973.9, -114.7, 69956.6, -101.7, 69930.6, -93, 69900, -90, 69869.4, -93, 69843.4, -101.7, 69826.1, -114.7, 69820, -130, 69826.1, -145.3, 69843.4, -158.3, 69869.4, -167, 69900, -170, 69930.6, -167, 69956.6, -158.3, 69973.9, -145.3)
 
-[node name="Nuvola42" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola42" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(70680, 7, 70673.9, 22.3, 70656.6, 35.3, 70630.6, 44, 70600, 47, 70569.4, 44, 70543.4, 35.3, 70526.1, 22.3, 70520, 7, 70526.1, -8.3, 70543.4, -21.3, 70569.4, -30, 70600, -33, 70630.6, -30, 70656.6, -21.3, 70673.9, -8.3)
 
-[node name="Nuvola43" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola43" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(71380, -256, 71373.9, -240.7, 71356.6, -227.7, 71330.6, -219, 71300, -216, 71269.4, -219, 71243.4, -227.7, 71226.1, -240.7, 71220, -256, 71226.1, -271.3, 71243.4, -284.3, 71269.4, -293, 71300, -296, 71330.6, -293, 71356.6, -284.3, 71373.9, -271.3)
 
-[node name="Nuvola44" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola44" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(72080, -119, 72073.9, -103.7, 72056.6, -90.7, 72030.6, -82, 72000, -79, 71969.4, -82, 71943.4, -90.7, 71926.1, -103.7, 71920, -119, 71926.1, -134.3, 71943.4, -147.3, 71969.4, -156, 72000, -159, 72030.6, -156, 72056.6, -147.3, 72073.9, -134.3)
 
-[node name="Nuvola45" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Nuvola45" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -14
 color = Color(1, 1, 1, 0.9)
 polygon = PackedVector2Array(72780, 18, 72773.9, 33.3, 72756.6, 46.3, 72730.6, 55, 72700, 58, 72669.4, 55, 72643.4, 46.3, 72626.1, 33.3, 72620, 18, 72626.1, 2.7, 72643.4, -10.3, 72669.4, -19, 72700, -22, 72730.6, -19, 72756.6, -10.3, 72773.9, 2.7)
 
-[node name="Palazzo1" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo1" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(62700, 358, 62900, 358, 62900, 478, 62700, 478)
 
-[node name="Palazzo2" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo2" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(62960, 305, 63160, 305, 63160, 478, 62960, 478)
 
-[node name="Palazzo3" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo3" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(63220, 252, 63420, 252, 63420, 478, 63220, 478)
 
-[node name="Palazzo4" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo4" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(63480, 199, 63680, 199, 63680, 478, 63480, 478)
 
-[node name="Palazzo5" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo5" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(63740, 306, 63940, 306, 63940, 478, 63740, 478)
 
-[node name="Palazzo6" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo6" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(64000, 253, 64200, 253, 64200, 478, 64000, 478)
 
-[node name="Palazzo7" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo7" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(64260, 200, 64460, 200, 64460, 478, 64260, 478)
 
-[node name="Palazzo8" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo8" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(64520, 307, 64720, 307, 64720, 478, 64520, 478)
 
-[node name="Palazzo9" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo9" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(64780, 254, 64980, 254, 64980, 478, 64780, 478)
 
-[node name="Palazzo10" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo10" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(65040, 201, 65240, 201, 65240, 478, 65040, 478)
 
-[node name="Palazzo11" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo11" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(65300, 308, 65500, 308, 65500, 478, 65300, 478)
 
-[node name="Palazzo12" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo12" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(65560, 255, 65760, 255, 65760, 478, 65560, 478)
 
-[node name="Palazzo13" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo13" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(65820, 202, 66020, 202, 66020, 478, 65820, 478)
 
-[node name="Palazzo14" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo14" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(66080, 309, 66280, 309, 66280, 478, 66080, 478)
 
-[node name="Palazzo15" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo15" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(66340, 256, 66540, 256, 66540, 478, 66340, 478)
 
-[node name="Palazzo16" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo16" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(66600, 203, 66800, 203, 66800, 478, 66600, 478)
 
-[node name="Palazzo17" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo17" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(66860, 310, 67060, 310, 67060, 478, 66860, 478)
 
-[node name="Palazzo18" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo18" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(67120, 257, 67320, 257, 67320, 478, 67120, 478)
 
-[node name="Palazzo19" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo19" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(67380, 204, 67580, 204, 67580, 478, 67380, 478)
 
-[node name="Palazzo20" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo20" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(67640, 311, 67840, 311, 67840, 478, 67640, 478)
 
-[node name="Palazzo21" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo21" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(67900, 258, 68100, 258, 68100, 478, 67900, 478)
 
-[node name="Palazzo22" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo22" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(68160, 205, 68360, 205, 68360, 478, 68160, 478)
 
-[node name="Palazzo23" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo23" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(68420, 312, 68620, 312, 68620, 478, 68420, 478)
 
-[node name="Palazzo24" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo24" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(68680, 259, 68880, 259, 68880, 478, 68680, 478)
 
-[node name="Palazzo25" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo25" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(68940, 206, 69140, 206, 69140, 478, 68940, 478)
 
-[node name="Palazzo26" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo26" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(69200, 313, 69400, 313, 69400, 478, 69200, 478)
 
-[node name="Palazzo27" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo27" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(69460, 260, 69660, 260, 69660, 478, 69460, 478)
 
-[node name="Palazzo28" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo28" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(69720, 207, 69920, 207, 69920, 478, 69720, 478)
 
-[node name="Palazzo29" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo29" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(69980, 314, 70180, 314, 70180, 478, 69980, 478)
 
-[node name="Palazzo30" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo30" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(70240, 261, 70440, 261, 70440, 478, 70240, 478)
 
-[node name="Palazzo31" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo31" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(70500, 208, 70700, 208, 70700, 478, 70500, 478)
 
-[node name="Palazzo32" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo32" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(70760, 315, 70960, 315, 70960, 478, 70760, 478)
 
-[node name="Palazzo33" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo33" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(71020, 262, 71220, 262, 71220, 478, 71020, 478)
 
-[node name="Palazzo34" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo34" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(71280, 209, 71480, 209, 71480, 478, 71280, 478)
 
-[node name="Palazzo35" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo35" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(71540, 316, 71740, 316, 71740, 478, 71540, 478)
 
-[node name="Palazzo36" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo36" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(71800, 263, 72000, 263, 72000, 478, 71800, 478)
 
-[node name="Palazzo37" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo37" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(72060, 210, 72260, 210, 72260, 478, 72060, 478)
 
-[node name="Palazzo38" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo38" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(72320, 317, 72520, 317, 72520, 478, 72320, 478)
 
-[node name="Palazzo39" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo39" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(72580, 264, 72780, 264, 72780, 478, 72580, 478)
 
-[node name="Palazzo40" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo40" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(72840, 211, 73040, 211, 73040, 478, 72840, 478)
 
-[node name="Palazzo41" type="Polygon2D" parent="Sezioni/6_Volo"]
+[node name="Palazzo41" type="Polygon2D" parent="Sezioni/6_FlappyBass"]
 z_index = -15
 color = Color(0.55, 0.8, 0.75, 1)
 polygon = PackedVector2Array(73100, 318, 73300, 318, 73300, 478, 73100, 478)
 
-[node name="TubiFlappy1" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy1" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(64600, 60)
 
-[node name="Moneta123" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta123" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(64600, 60)
 
-[node name="TubiFlappy2" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy2" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(65080, -60)
 
-[node name="Moneta124" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta124" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(65080, -60)
 
-[node name="TubiFlappy3" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy3" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(65560, -200)
 
-[node name="Moneta125" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta125" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(65560, -200)
 
-[node name="TubiFlappy4" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy4" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(66040, -80)
 
-[node name="Moneta126" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta126" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(66040, -80)
 
-[node name="TubiFlappy5" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy5" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(66520, 80)
 
-[node name="Moneta127" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta127" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(66520, 80)
 
-[node name="TubiFlappy6" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy6" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(67000, 150)
 
-[node name="Moneta128" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta128" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(67000, 150)
 
-[node name="TubiFlappy7" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy7" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(67480, 0)
 
-[node name="Moneta129" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta129" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(67480, 0)
 
-[node name="TubiFlappy8" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy8" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(67960, -180)
 
-[node name="Moneta130" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta130" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(67960, -180)
 
-[node name="TubiFlappy9" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy9" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(68440, -300)
 
-[node name="Moneta131" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta131" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(68440, -300)
 
-[node name="TubiFlappy10" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy10" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(68920, -150)
 
-[node name="Moneta132" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta132" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(68920, -150)
 
-[node name="TubiFlappy11" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy11" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(69400, 20)
 
-[node name="Moneta133" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta133" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(69400, 20)
 
-[node name="TubiFlappy12" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy12" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(69880, 140)
 
-[node name="Moneta134" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta134" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(69880, 140)
 
-[node name="TubiFlappy13" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy13" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(70360, 60)
 
-[node name="Moneta135" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta135" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(70360, 60)
 
-[node name="TubiFlappy14" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy14" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(70840, -100)
 
-[node name="Moneta136" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta136" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(70840, -100)
 
-[node name="TubiFlappy15" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy15" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(71320, -240)
 
-[node name="Moneta137" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta137" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(71320, -240)
 
-[node name="TubiFlappy16" parent="Sezioni/6_Volo" instance=ExtResource("22_tubi_flappy")]
+[node name="TubiFlappy16" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(71800, -120)
 
-[node name="Moneta138" parent="Sezioni/6_Volo" instance=ExtResource("10_coin")]
+[node name="Moneta138" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(71800, -120)
 
-[node name="ArrivoSala4" type="Marker2D" parent="Sezioni/6_Volo"]
-position = Vector2(76650, 418)
+[node name="ArrivoSala4" type="Marker2D" parent="Sezioni/6_FlappyBass"]
+position = Vector2(76800, 418)
 
-[node name="CambioSezione6" parent="Sezioni/6_Volo" node_paths=PackedStringArray("destinazione", "dissolvenza", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione6" parent="Sezioni/6_FlappyBass" node_paths=PackedStringArray("destinazione", "cabinato_uscita", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(72500, 478)
 titolo_sezione = "SALA GIOCHI"
 destinazione = NodePath("../ArrivoSala4")
-dissolvenza = NodePath("../../../Dissolvenza/Nero")
-etichetta_titolo = NodePath("../../../Dissolvenza/Titolo")
+cabinato_uscita = NodePath("../../7_SalaGiochi/CabinatoUscitaFlappyBass")
+colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
+etichetta_titolo = NodePath("../../../Passaggio/Titolo")
 
 [node name="7_SalaGiochi" type="Node2D" parent="Sezioni"]
 
-[node name="CabinatoSfondo22" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo19" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(76800, 478)
+position = Vector2(77250, 478)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
 
-[node name="CabinatoSfondo23" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo20" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(77320, 478)
+position = Vector2(77770, 478)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
-[node name="CabinatoSfondo24" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo21" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(77840, 478)
+position = Vector2(78290, 478)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
-[node name="CabinatoSfondo25" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
+[node name="CabinatoSfondo22" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 modulate = Color(0.65, 0.65, 0.75, 1)
 z_index = -10
-position = Vector2(78360, 478)
+position = Vector2(78810, 478)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
 
-[node name="CabinatoSfondo26" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
-position = Vector2(78880, 478)
-scale = Vector2(0.8, 0.8)
-nome = "PINBALL"
-colore_schermo = Color(1, 0.4, 0.2, 1)
-colore_insegna = Color(0.3, 0.9, 0.4, 1)
-
-[node name="NeonAlto4" type="Polygon2D" parent="Sezioni/7_SalaGiochi"]
+[node name="NeonStrisciaAlta4" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(1, 0.2, 0.8, 0.8)
-polygon = PackedVector2Array(75000, -420, 81000, -420, 81000, -405, 75000, -405)
+position = Vector2(78000, -200)
+larghezza = 6000.0
+spessore = 5.0
+alone = 0.5
 
-[node name="NeonBasso4" type="Polygon2D" parent="Sezioni/7_SalaGiochi"]
+[node name="NeonStrisciaBassa4" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
 z_index = -15
-color = Color(0.2, 0.9, 1, 0.8)
-polygon = PackedVector2Array(75000, -380, 81000, -380, 81000, -370, 75000, -370)
+position = Vector2(78000, -170)
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 6000.0
+spessore = 4.0
+alone = 0.4
+sfasamento = 1.5
+
+[node name="LuceNeon19" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(77510, 20)
+forma = 5
+larghezza = 110.0
+altezza = 110.0
+
+[node name="InsegnaNeon10" parent="Sezioni/7_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(77770, -90)
+colore = Color(1, 0.85, 0.2, 1)
+dimensione = 34
+sfarfallio = true
+
+[node name="LuceNeon20" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(78030, 20)
+forma = 4
+colore = Color(0.2, 0.95, 1, 1)
+larghezza = 150.0
+altezza = 80.0
+sfasamento = 0.9
+
+[node name="LuceNeon21" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(78550, 20)
+forma = 6
+colore = Color(1, 0.85, 0.2, 1)
+larghezza = 70.0
+sfarfallio = true
+sfasamento = 1.8
+
+[node name="InsegnaNeon11" parent="Sezioni/7_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+position = Vector2(78810, -90)
+testo = "HIGH SCORE"
+colore = Color(0.65, 0.4, 1, 1)
+dimensione = 34
+sfasamento = 1.4
+
+[node name="LuceNeon22" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+position = Vector2(79070, 20)
+forma = 2
+colore = Color(0.5, 1, 0.3, 1)
+larghezza = 120.0
+sfasamento = 2.7
+
+[node name="NeonPavimento4" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+z_index = 2
+position = Vector2(78000, 508)
+colore = Color(0.9, 0.2, 0.75, 1)
+larghezza = 6000.0
+spessore = 4.0
+alone = 0.35
+pulsazione = false
+
+[node name="CabinatoUscitaFlappyBass" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
+position = Vector2(76800, 478)
+scale = Vector2(1.15, 1.15)
+nome = "FLAPPY BASS"
+colore_schermo = Color(0.45, 0.78, 0.85, 1)
+colore_insegna = Color(0.3, 0.85, 0.3, 1)
 
 [node name="Moneta139" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(76900, 408)

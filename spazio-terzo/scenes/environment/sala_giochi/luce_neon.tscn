@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_giochi/luce_neon.gd" id="1_neon"]
+
+[node name="LuceNeon" type="Node2D"]
+z_index = -12
+script = ExtResource("1_neon")

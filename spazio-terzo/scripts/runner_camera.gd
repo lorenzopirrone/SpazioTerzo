@@ -17,6 +17,10 @@ extends Camera2D
 ## Velocità di follow usata mentre il player è in knockback.
 @export var damage_follow_smoothing: float = 11.0
 
+## Se true la camera smette di seguire il player: la muove un altro nodo
+## (per esempio l'animazione di ingresso nei cabinati).
+var controllo_esterno: bool = false
+
 var _target: Node2D
 
 
@@ -27,7 +31,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _target == null:
+	if _target == null or controllo_esterno:
 		return
 
 	var knockback_active: bool = _target.has_method("is_knockback_active") and _target.is_knockback_active()
