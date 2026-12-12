@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/sala_giochi/giro_della_morte.gd" id="1_giro"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ingresso"]
 size = Vector2(40, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zona_camera"]
+size = Vector2(40, 400)
 
 [node name="GiroDellaMorte" type="Node2D"]
 script = ExtResource("1_giro")
@@ -15,3 +18,11 @@ collision_mask = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ingresso"]
 shape = SubResource("RectangleShape2D_ingresso")
+
+[node name="ZonaCamera" type="Area2D" parent="."]
+position = Vector2(-760, 260)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaCamera"]
+shape = SubResource("RectangleShape2D_zona_camera")

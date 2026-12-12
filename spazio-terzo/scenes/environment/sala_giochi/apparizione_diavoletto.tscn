@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_giochi/apparizione_diavoletto.gd" id="1_apparizione"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apparizione"]
+size = Vector2(60, 1400)
+
+[node name="ApparizioneDiavoletto" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_apparizione")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -500)
+shape = SubResource("RectangleShape2D_apparizione")

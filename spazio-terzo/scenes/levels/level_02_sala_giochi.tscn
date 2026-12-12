@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://d2ksojfko24ps"]
+[gd_scene load_steps=32 format=3 uid="uid://d2ksojfko24ps"]
 
 [ext_resource type="Script" uid="uid://bmdaxe4v554mg" path="res://scripts/level_root.gd" id="1_level_root"]
 [ext_resource type="Script" uid="uid://dct11fo22cgaa" path="res://scripts/runner_camera.gd" id="2_runner_camer"]
@@ -24,6 +24,11 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/tubi_flappy.tscn" id="22_tubi_flappy"]
 [ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/luce_neon.tscn" id="23_luce_neon"]
 [ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/insegna_neon.tscn" id="24_insegna_neon"]
+[ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/ragazza.tscn" id="25_ragazza"]
+[ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/diavoletto.tscn" id="26_diavoletto"]
+[ext_resource type="PackedScene" path="res://scenes/environment/sala_giochi/apparizione_diavoletto.tscn" id="27_apparizione_"]
+[ext_resource type="Script" path="res://scripts/sala_giochi/cutscene_iniziale.gd" id="28_cutscene_ini"]
+[ext_resource type="PackedScene" uid="uid://dtlpgbyhwoeux" path="res://scenes/environment/SpeedTrigger.tscn" id="29_SpeedTrigger"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(83500, 64)
@@ -88,6 +93,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.3, 1)
 theme_override_colors/font_outline_color = Color(0.2, 0, 0.3, 1)
 theme_override_constants/outline_size = 18
@@ -230,220 +236,274 @@ polygon = PackedVector2Array(74600, -32, 81400, -32, 81400, -14, 74600, -14)
 [node name="1_SalaGiochi" type="Node2D" parent="Sezioni"]
 
 [node name="CabinatoSfondo1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(1500, 478)
 z_index = -10
-position = Vector2(750, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
 [node name="CabinatoSfondo2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(2020, 478)
 z_index = -10
-position = Vector2(1270, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
 [node name="CabinatoSfondo3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(2540, 478)
 z_index = -10
-position = Vector2(1790, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
 [node name="CabinatoSfondo4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(3060, 478)
 z_index = -10
-position = Vector2(2310, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
 [node name="CabinatoSfondo5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(3580, 478)
 z_index = -10
-position = Vector2(2830, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "PINBALL"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
 [node name="CabinatoSfondo6" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(4100, 478)
 z_index = -10
-position = Vector2(3350, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
 [node name="CabinatoSfondo7" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(4620, 478)
 z_index = -10
-position = Vector2(3870, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
 [node name="CabinatoSfondo8" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(5140, 478)
 z_index = -10
-position = Vector2(4390, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
 [node name="CabinatoSfondo9" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
+position = Vector2(5660, 478)
 z_index = -10
-position = Vector2(4910, 478)
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
-[node name="CabinatoSfondo10" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
-position = Vector2(5430, 478)
-scale = Vector2(0.8, 0.8)
-nome = "PINBALL"
-
 [node name="NeonStrisciaAlta1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(3000, -200)
+z_index = -15
 larghezza = 9000.0
+colore = Color(1, 0.2, 0.8, 1)
 spessore = 5.0
 alone = 0.5
 
 [node name="NeonStrisciaBassa1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(3000, -170)
-colore = Color(0.2, 0.95, 1, 1)
+z_index = -15
 larghezza = 9000.0
+colore = Color(0.2, 0.95, 1, 1)
 spessore = 4.0
 alone = 0.4
 sfasamento = 1.5
 
 [node name="LuceNeon1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(1010, 20)
+position = Vector2(1760, 20)
 forma = 5
+colore = Color(1, 0.2, 0.8, 1)
 larghezza = 110.0
 altezza = 110.0
+spessore = 6.0
+sfarfallio = false
+sfasamento = 0.0
 
 [node name="InsegnaNeon1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
-position = Vector2(1270, -90)
+position = Vector2(2020, -90)
+testo = "ARCADE"
 colore = Color(1, 0.85, 0.2, 1)
 dimensione = 34
 sfarfallio = true
+sfasamento = 0.0
 
 [node name="LuceNeon2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(1530, 20)
+position = Vector2(2280, 20)
 forma = 4
 colore = Color(0.2, 0.95, 1, 1)
 larghezza = 150.0
 altezza = 80.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 0.9
 
 [node name="LuceNeon3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(2050, 20)
+position = Vector2(2800, 20)
 forma = 6
 colore = Color(1, 0.85, 0.2, 1)
 larghezza = 70.0
+altezza = 120.0
+spessore = 6.0
 sfarfallio = true
 sfasamento = 1.8
 
 [node name="InsegnaNeon2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
-position = Vector2(2310, -90)
+position = Vector2(3060, -90)
 testo = "HIGH SCORE"
 colore = Color(0.65, 0.4, 1, 1)
 dimensione = 34
+sfarfallio = false
 sfasamento = 1.4
 
 [node name="LuceNeon4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(2570, 20)
+position = Vector2(3320, 20)
 forma = 2
 colore = Color(0.5, 1, 0.3, 1)
 larghezza = 120.0
+altezza = 120.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 2.7
 
 [node name="LuceNeon5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(3090, 20)
+position = Vector2(3840, 20)
 forma = 7
 colore = Color(0.65, 0.4, 1, 1)
 larghezza = 180.0
 altezza = 26.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 3.6
 
 [node name="InsegnaNeon3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
-position = Vector2(3350, -90)
+position = Vector2(4100, -90)
 testo = "PLAYER 1"
+colore = Color(0.2, 0.95, 1, 1)
 dimensione = 34
 sfarfallio = true
 sfasamento = 2.8
 
 [node name="LuceNeon6" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(3610, 20)
+position = Vector2(4360, 20)
 forma = 1
+colore = Color(1, 0.2, 0.8, 1)
 larghezza = 130.0
 altezza = 90.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 4.5
 
 [node name="LuceNeon7" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(4130, 20)
+position = Vector2(4880, 20)
 forma = 5
 colore = Color(0.2, 0.95, 1, 1)
 larghezza = 110.0
 altezza = 110.0
+spessore = 6.0
 sfarfallio = true
 sfasamento = 5.4
 
 [node name="InsegnaNeon4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
-position = Vector2(4390, -90)
+position = Vector2(5140, -90)
+testo = "ARCADE"
 colore = Color(0.5, 1, 0.3, 1)
 dimensione = 34
+sfarfallio = false
 sfasamento = 4.2
 
 [node name="LuceNeon8" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(4650, 20)
+position = Vector2(5400, 20)
 forma = 4
 colore = Color(1, 0.85, 0.2, 1)
 larghezza = 150.0
 altezza = 80.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 6.3
 
-[node name="LuceNeon9" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(5170, 20)
-forma = 6
-colore = Color(0.5, 1, 0.3, 1)
-larghezza = 70.0
-sfasamento = 7.2
-
-[node name="InsegnaNeon5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("24_insegna_neon")]
-position = Vector2(5430, -90)
-testo = "HIGH SCORE"
-colore = Color(1, 0.2, 0.8, 1)
-dimensione = 34
-sfarfallio = true
-sfasamento = 5.6
-
-[node name="LuceNeon10" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-position = Vector2(5690, 20)
-forma = 2
-colore = Color(0.65, 0.4, 1, 1)
-larghezza = 120.0
-sfasamento = 8.1
-
 [node name="NeonPavimento1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = 2
 position = Vector2(3000, 508)
-colore = Color(0.9, 0.2, 0.75, 1)
+z_index = 2
 larghezza = 9000.0
+colore = Color(0.9, 0.2, 0.75, 1)
 spessore = 4.0
 alone = 0.35
 pulsazione = false
+
+[node name="CutsceneIniziale" type="Node2D" parent="Sezioni/1_SalaGiochi" node_paths=PackedStringArray("player", "ragazza", "diavoletto", "cabinato_diavoletto", "punto_fuga", "esclamazione", "centro_inquadratura")]
+script = ExtResource("28_cutscene_ini")
+player = NodePath("../../../Player")
+ragazza = NodePath("Ragazza")
+diavoletto = NodePath("DiavolettoCutscene")
+cabinato_diavoletto = NodePath("CabinatoDiavoletto")
+punto_fuga = NodePath("PuntoFuga")
+esclamazione = NodePath("Esclamazione")
+centro_inquadratura = NodePath("CentroInquadratura")
+
+[node name="CentroInquadratura" type="Marker2D" parent="Sezioni/1_SalaGiochi/CutsceneIniziale"]
+position = Vector2(600, 248)
+
+[node name="CabinatoProtagonista" parent="Sezioni/1_SalaGiochi/CutsceneIniziale" instance=ExtResource("12_cabinato")]
+position = Vector2(120, 478)
+nome = "SPAZIO"
+colore_schermo = Color(0.95, 0.6, 1, 1)
+colore_insegna = Color(0.2, 0.8, 1, 1)
+
+[node name="CabinatoDiavoletto" parent="Sezioni/1_SalaGiochi/CutsceneIniziale" instance=ExtResource("12_cabinato")]
+position = Vector2(1000, 478)
+nome = "INFERNO"
+colore_mobile = Color(0.3, 0.05, 0.08, 1)
+colore_schermo = Color(1, 0.35, 0.1, 1)
+colore_insegna = Color(0.9, 0.1, 0.1, 1)
+
+[node name="Ragazza" parent="Sezioni/1_SalaGiochi/CutsceneIniziale" instance=ExtResource("25_ragazza")]
+position = Vector2(270, 478)
+
+[node name="DiavolettoCutscene" parent="Sezioni/1_SalaGiochi/CutsceneIniziale" instance=ExtResource("26_diavoletto")]
+position = Vector2(1000, 188)
+visible = false
+
+[node name="PuntoFuga" type="Marker2D" parent="Sezioni/1_SalaGiochi/CutsceneIniziale"]
+position = Vector2(2700, -450)
+
+[node name="Esclamazione" type="Label" parent="Sezioni/1_SalaGiochi/CutsceneIniziale"]
+z_index = 20
+offset_left = 80.0
+offset_top = 190.0
+offset_right = 160.0
+offset_bottom = 290.0
+theme_override_colors/font_color = Color(1, 0.95, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.6, 0, 0.1, 1)
+theme_override_constants/outline_size = 14
+theme_override_fonts/font = ExtResource("8_PIXELMANIA")
+theme_override_font_sizes/font_size = 90
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="InsegnaSala" type="Label" parent="Sezioni/1_SalaGiochi"]
 z_index = -12
@@ -461,75 +521,66 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Moneta1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
-position = Vector2(700, 408)
-
-[node name="Moneta2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
-position = Vector2(770, 408)
-
-[node name="Moneta3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
-position = Vector2(840, 408)
-
-[node name="Moneta4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(1300, 408)
 
-[node name="Moneta5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta2" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(1370, 408)
 
-[node name="Moneta6" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta3" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(1440, 408)
 
-[node name="Moneta7" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta4" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(1900, 408)
 
-[node name="Moneta8" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta5" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(1970, 408)
 
-[node name="Moneta9" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta6" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(2040, 408)
 
-[node name="Moneta10" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta7" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(2500, 408)
 
-[node name="Moneta11" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta8" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(2570, 408)
 
-[node name="Moneta12" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta9" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(2640, 408)
 
-[node name="Moneta13" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta10" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(3100, 408)
 
-[node name="Moneta14" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta11" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(3170, 408)
 
-[node name="Moneta15" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta12" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(3240, 408)
 
-[node name="Moneta16" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta13" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(3700, 408)
 
-[node name="Moneta17" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta14" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(3770, 408)
 
-[node name="Moneta18" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta15" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(3840, 408)
 
-[node name="Moneta19" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta16" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(4300, 408)
 
-[node name="Moneta20" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta17" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(4370, 408)
 
-[node name="Moneta21" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta18" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(4440, 408)
 
-[node name="Moneta22" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta19" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(4900, 408)
 
-[node name="Moneta23" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta20" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(4970, 408)
 
-[node name="Moneta24" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta21" parent="Sezioni/1_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(5040, 408)
 
 [node name="SecchioPopcorn1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("21_secchio_popc")]
@@ -543,22 +594,42 @@ position = Vector2(5350, 478)
 
 [node name="CabinatoSuper" parent="Sezioni/1_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(6000, 478)
-scale = Vector2(1.15, 1.15)
 nome = "SUPER"
 colore_schermo = Color(0.42, 0.65, 1, 1)
 colore_insegna = Color(0.9, 0.2, 0.2, 1)
+scale = Vector2(1.15, 1.15)
+
+[node name="Diavoletto1" parent="Sezioni/1_SalaGiochi" instance=ExtResource("26_diavoletto")]
+position = Vector2(5300, -240)
+visible = false
+
+[node name="Ragazza" parent="Sezioni/1_SalaGiochi/Diavoletto1/Presa" instance=ExtResource("25_ragazza")]
+position = Vector2(0, 120)
+spaventata = true
+
+[node name="PartenzaDiavoletto1" type="Marker2D" parent="Sezioni/1_SalaGiochi"]
+position = Vector2(5300, -240)
+
+[node name="ApparizioneDiavoletto1" parent="Sezioni/1_SalaGiochi" node_paths=PackedStringArray("diavoletto", "partenza", "arrivo") instance=ExtResource("27_apparizione_")]
+position = Vector2(4750, 478)
+diavoletto = NodePath("../Diavoletto1")
+partenza = NodePath("../PartenzaDiavoletto1")
+arrivo = NodePath("../../../Sezioni/1_SalaGiochi/CabinatoSuper")
+durata = 1.5
+curvatura = -260.0
 
 [node name="ArrivoSuper" type="Marker2D" parent="Sezioni/1_SalaGiochi"]
 position = Vector2(10150, 418)
 
-[node name="CambioSezione1" parent="Sezioni/1_SalaGiochi" node_paths=PackedStringArray("destinazione", "cabinato_ingresso", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione1" parent="Sezioni/1_SalaGiochi" node_paths=PackedStringArray("destinazione", "colore_passaggio_rect", "etichetta_titolo", "cabinato_ingresso") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(5860, 478)
 modalita = 1
+velocita_corsa = 300
 titolo_sezione = "SUPER"
 destinazione = NodePath("../ArrivoSuper")
-cabinato_ingresso = NodePath("../CabinatoSuper")
 colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
 etichetta_titolo = NodePath("../../../Passaggio/Titolo")
+cabinato_ingresso = NodePath("../../../Sezioni/1_SalaGiochi/CabinatoSuper")
 
 [node name="2_Super" type="Node2D" parent="Sezioni"]
 
@@ -779,6 +850,7 @@ polygon = PackedVector2Array(22115, -295, 22110.8, -282.8, 22098.9, -272.4, 2208
 
 [node name="TuboVerde1" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(11600, 478)
+scale = Vector2(1, 1)
 
 [node name="TuboVerde2" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(13900, 478)
@@ -794,6 +866,7 @@ scale = Vector2(1, 1.15)
 
 [node name="TuboVerde5" parent="Sezioni/2_Super" instance=ExtResource("17_tubo_verde")]
 position = Vector2(20800, 478)
+scale = Vector2(1, 1)
 
 [node name="NemicoFungo1" parent="Sezioni/2_Super" instance=ExtResource("14_nemico_fungo")]
 position = Vector2(11000, 450)
@@ -882,255 +955,298 @@ position = Vector2(19192, 228)
 [node name="CuboPunti11" parent="Sezioni/2_Super" instance=ExtResource("15_cubo_punti")]
 position = Vector2(21000, 228)
 
-[node name="Moneta25" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta22" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11250, 408)
 
-[node name="Moneta26" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta23" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11320, 323.147)
 
-[node name="Moneta27" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta24" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11390, 288)
 
-[node name="Moneta28" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta25" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11460, 323.147)
 
-[node name="Moneta29" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta26" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(11530, 408)
 
-[node name="Moneta30" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta27" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12700, 408)
 
-[node name="Moneta31" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta28" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12770, 323.147)
 
-[node name="Moneta32" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta29" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12840, 288)
 
-[node name="Moneta33" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta30" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12910, 323.147)
 
-[node name="Moneta34" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta31" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(12980, 408)
 
-[node name="Moneta35" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta32" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15000, 408)
 
-[node name="Moneta36" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta33" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15070, 323.147)
 
-[node name="Moneta37" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta34" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15140, 288)
 
-[node name="Moneta38" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta35" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15210, 323.147)
 
-[node name="Moneta39" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta36" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(15280, 408)
 
-[node name="Moneta40" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta37" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(16800, 408)
 
-[node name="Moneta41" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta38" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(16870, 323.147)
 
-[node name="Moneta42" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta39" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(16940, 288)
 
-[node name="Moneta43" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta40" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(17010, 323.147)
 
-[node name="Moneta44" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta41" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(17080, 408)
 
-[node name="Moneta45" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta42" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18300, 408)
 
-[node name="Moneta46" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta43" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18370, 323.147)
 
-[node name="Moneta47" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta44" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18440, 288)
 
-[node name="Moneta48" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta45" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18510, 323.147)
 
-[node name="Moneta49" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta46" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(18580, 408)
 
-[node name="Moneta50" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta47" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(19900, 408)
 
-[node name="Moneta51" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta48" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(19970, 323.147)
 
-[node name="Moneta52" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta49" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(20040, 288)
 
-[node name="Moneta53" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta50" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(20110, 323.147)
 
-[node name="Moneta54" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta51" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(20180, 408)
 
-[node name="Moneta55" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta52" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21600, 408)
 
-[node name="Moneta56" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta53" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21670, 323.147)
 
-[node name="Moneta57" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta54" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21740, 288)
 
-[node name="Moneta58" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta55" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21810, 323.147)
 
-[node name="Moneta59" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
+[node name="Moneta56" parent="Sezioni/2_Super" instance=ExtResource("10_coin")]
 position = Vector2(21880, 408)
+
+[node name="Diavoletto2" parent="Sezioni/2_Super" instance=ExtResource("26_diavoletto")]
+position = Vector2(21750, -120)
+visible = false
+
+[node name="Ragazza" parent="Sezioni/2_Super/Diavoletto2/Presa" instance=ExtResource("25_ragazza")]
+position = Vector2(0, 120)
+spaventata = true
+
+[node name="PartenzaDiavoletto2" type="Marker2D" parent="Sezioni/2_Super"]
+position = Vector2(21750, -120)
+
+[node name="ArrivoDiavoletto1" type="Marker2D" parent="Sezioni/2_Super"]
+position = Vector2(22500, -650)
+
+[node name="ApparizioneDiavoletto2" parent="Sezioni/2_Super" node_paths=PackedStringArray("diavoletto", "partenza", "arrivo") instance=ExtResource("27_apparizione_")]
+position = Vector2(20550, 478)
+diavoletto = NodePath("../Diavoletto2")
+partenza = NodePath("../PartenzaDiavoletto2")
+arrivo = NodePath("../ArrivoDiavoletto1")
+durata = 1.8
+curvatura = 320.0
 
 [node name="ArrivoSala2" type="Marker2D" parent="Sezioni/2_Super"]
 position = Vector2(26300, 418)
 
-[node name="CambioSezione2" parent="Sezioni/2_Super" node_paths=PackedStringArray("destinazione", "cabinato_uscita", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione2" parent="Sezioni/2_Super" node_paths=PackedStringArray("destinazione", "colore_passaggio_rect", "etichetta_titolo", "cabinato_uscita") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(22000, 478)
+modalita = 0
+velocita_corsa = 300
 titolo_sezione = "SALA GIOCHI"
 destinazione = NodePath("../ArrivoSala2")
-cabinato_uscita = NodePath("../../3_SalaGiochi/CabinatoUscitaSuper")
 colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
 etichetta_titolo = NodePath("../../../Passaggio/Titolo")
+cabinato_uscita = NodePath("../../../Sezioni/3_SalaGiochi/CabinatoUscitaSuper")
 
 [node name="3_SalaGiochi" type="Node2D" parent="Sezioni"]
 
-[node name="CabinatoSfondo11" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo10" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(26750, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
-[node name="CabinatoSfondo12" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo11" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(27270, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
-[node name="CabinatoSfondo13" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo12" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(27790, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
-[node name="CabinatoSfondo14" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo13" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(28310, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
 [node name="NeonStrisciaAlta2" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(27500, -200)
+z_index = -15
 larghezza = 6000.0
+colore = Color(1, 0.2, 0.8, 1)
 spessore = 5.0
 alone = 0.5
 
 [node name="NeonStrisciaBassa2" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(27500, -170)
-colore = Color(0.2, 0.95, 1, 1)
+z_index = -15
 larghezza = 6000.0
+colore = Color(0.2, 0.95, 1, 1)
 spessore = 4.0
 alone = 0.4
 sfasamento = 1.5
 
-[node name="LuceNeon11" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon9" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(27010, 20)
 forma = 5
+colore = Color(1, 0.2, 0.8, 1)
 larghezza = 110.0
 altezza = 110.0
+spessore = 6.0
+sfarfallio = false
+sfasamento = 0.0
 
-[node name="InsegnaNeon6" parent="Sezioni/3_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+[node name="InsegnaNeon5" parent="Sezioni/3_SalaGiochi" instance=ExtResource("24_insegna_neon")]
 position = Vector2(27270, -90)
+testo = "ARCADE"
 colore = Color(1, 0.85, 0.2, 1)
 dimensione = 34
 sfarfallio = true
+sfasamento = 0.0
 
-[node name="LuceNeon12" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon10" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(27530, 20)
 forma = 4
 colore = Color(0.2, 0.95, 1, 1)
 larghezza = 150.0
 altezza = 80.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 0.9
 
-[node name="LuceNeon13" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon11" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(28050, 20)
 forma = 6
 colore = Color(1, 0.85, 0.2, 1)
 larghezza = 70.0
+altezza = 120.0
+spessore = 6.0
 sfarfallio = true
 sfasamento = 1.8
 
-[node name="InsegnaNeon7" parent="Sezioni/3_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+[node name="InsegnaNeon6" parent="Sezioni/3_SalaGiochi" instance=ExtResource("24_insegna_neon")]
 position = Vector2(28310, -90)
 testo = "HIGH SCORE"
 colore = Color(0.65, 0.4, 1, 1)
 dimensione = 34
+sfarfallio = false
 sfasamento = 1.4
 
-[node name="LuceNeon14" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon12" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(28570, 20)
 forma = 2
 colore = Color(0.5, 1, 0.3, 1)
 larghezza = 120.0
+altezza = 120.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 2.7
 
 [node name="NeonPavimento2" parent="Sezioni/3_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = 2
 position = Vector2(27500, 508)
-colore = Color(0.9, 0.2, 0.75, 1)
+z_index = 2
 larghezza = 6000.0
+colore = Color(0.9, 0.2, 0.75, 1)
 spessore = 4.0
 alone = 0.35
 pulsazione = false
 
 [node name="CabinatoUscitaSuper" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(26300, 478)
-scale = Vector2(1.15, 1.15)
 nome = "SUPER"
 colore_schermo = Color(0.42, 0.65, 1, 1)
 colore_insegna = Color(0.9, 0.2, 0.2, 1)
+scale = Vector2(1.15, 1.15)
 
-[node name="Moneta60" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta57" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(26500, 408)
 
-[node name="Moneta61" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta58" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(26570, 408)
 
-[node name="Moneta62" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta59" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(26640, 408)
 
-[node name="Moneta63" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta60" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(27300, 408)
 
-[node name="Moneta64" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta61" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(27370, 408)
 
-[node name="Moneta65" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta62" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(27440, 408)
 
-[node name="Moneta66" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta63" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(28100, 408)
 
-[node name="Moneta67" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta64" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(28170, 408)
 
-[node name="Moneta68" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta65" parent="Sezioni/3_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(28240, 408)
 
 [node name="SecchioPopcorn4" parent="Sezioni/3_SalaGiochi" instance=ExtResource("21_secchio_popc")]
@@ -1138,22 +1254,42 @@ position = Vector2(27700, 478)
 
 [node name="CabinatoSonica" parent="Sezioni/3_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(29000, 478)
-scale = Vector2(1.15, 1.15)
 nome = "SONICA"
 colore_schermo = Color(0.2, 0.55, 0.95, 1)
 colore_insegna = Color(1, 0.85, 0.1, 1)
+scale = Vector2(1.15, 1.15)
+
+[node name="Diavoletto3" parent="Sezioni/3_SalaGiochi" instance=ExtResource("26_diavoletto")]
+position = Vector2(28300, -240)
+visible = false
+
+[node name="Ragazza" parent="Sezioni/3_SalaGiochi/Diavoletto3/Presa" instance=ExtResource("25_ragazza")]
+position = Vector2(0, 120)
+spaventata = true
+
+[node name="PartenzaDiavoletto3" type="Marker2D" parent="Sezioni/3_SalaGiochi"]
+position = Vector2(28300, -240)
+
+[node name="ApparizioneDiavoletto3" parent="Sezioni/3_SalaGiochi" node_paths=PackedStringArray("diavoletto", "partenza", "arrivo") instance=ExtResource("27_apparizione_")]
+position = Vector2(27750, 478)
+diavoletto = NodePath("../Diavoletto3")
+partenza = NodePath("../PartenzaDiavoletto3")
+arrivo = NodePath("../../../Sezioni/3_SalaGiochi/CabinatoSonica")
+durata = 1.5
+curvatura = -260.0
 
 [node name="ArrivoSonica" type="Marker2D" parent="Sezioni/3_SalaGiochi"]
 position = Vector2(33150, 418)
 
-[node name="CambioSezione3" parent="Sezioni/3_SalaGiochi" node_paths=PackedStringArray("destinazione", "cabinato_ingresso", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione3" parent="Sezioni/3_SalaGiochi" node_paths=PackedStringArray("destinazione", "colore_passaggio_rect", "etichetta_titolo", "cabinato_ingresso") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(28860, 478)
 modalita = 2
+velocita_corsa = 300
 titolo_sezione = "SONICA"
 destinazione = NodePath("../ArrivoSonica")
-cabinato_ingresso = NodePath("../CabinatoSonica")
 colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
 etichetta_titolo = NodePath("../../../Passaggio/Titolo")
+cabinato_ingresso = NodePath("../../../Sezioni/3_SalaGiochi/CabinatoSonica")
 
 [node name="4_Sonica" type="Node2D" parent="Sezioni"]
 
@@ -1477,49 +1613,56 @@ z_index = -14
 color = Color(0.1, 0.45, 0.18, 1)
 polygon = PackedVector2Array(52968.7, 236, 53431.3, 236, 53431.3, 250, 52968.7, 250)
 
+[node name="SpeedTrigger" parent="Sezioni/4_Sonica" instance=ExtResource("29_SpeedTrigger")]
+position = Vector2(33450, 403)
+new_run_speed = 750.0
+
 [node name="GiroDellaMorte1" parent="Sezioni/4_Sonica" instance=ExtResource("18_giro_della_m")]
 position = Vector2(35800, 158)
+raggio = 320.0
 
-[node name="Moneta69" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta66" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(34900, 408)
 
-[node name="Moneta70" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta67" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(34990, 408)
 
-[node name="Moneta71" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta68" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(35080, 408)
 
-[node name="Moneta72" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta69" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(35170, 408)
 
 [node name="GiroDellaMorte2" parent="Sezioni/4_Sonica" instance=ExtResource("18_giro_della_m")]
 position = Vector2(42300, 158)
+raggio = 320.0
 
-[node name="Moneta73" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta70" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41400, 408)
 
-[node name="Moneta74" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta71" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41490, 408)
 
-[node name="Moneta75" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta72" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41580, 408)
 
-[node name="Moneta76" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta73" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(41670, 408)
 
 [node name="GiroDellaMorte3" parent="Sezioni/4_Sonica" instance=ExtResource("18_giro_della_m")]
 position = Vector2(48600, 158)
+raggio = 320.0
 
-[node name="Moneta77" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta74" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47700, 408)
 
-[node name="Moneta78" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta75" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47790, 408)
 
-[node name="Moneta79" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta76" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47880, 408)
 
-[node name="Moneta80" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta77" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(47970, 408)
 
 [node name="Spuntoni1" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
@@ -1549,25 +1692,25 @@ position = Vector2(38670, 478)
 [node name="Spuntoni8" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(38830, 478)
 
-[node name="Moneta81" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta78" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38150, 358)
 
-[node name="Moneta82" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta79" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38300, 208)
 
-[node name="Moneta83" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta80" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38450, 98.1924)
 
-[node name="Moneta84" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta81" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38600, 58)
 
-[node name="Moneta85" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta82" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38750, 98.1924)
 
-[node name="Moneta86" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta83" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38900, 208)
 
-[node name="Moneta87" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta84" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39050, 358)
 
 [node name="RampaSalto2" parent="Sezioni/4_Sonica" instance=ExtResource("19_rampa_salto")]
@@ -1585,25 +1728,25 @@ position = Vector2(45070, 478)
 [node name="Spuntoni12" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(45230, 478)
 
-[node name="Moneta88" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta85" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(44550, 358)
 
-[node name="Moneta89" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta86" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(44700, 208)
 
-[node name="Moneta90" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta87" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(44850, 98.1924)
 
-[node name="Moneta91" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta88" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45000, 58)
 
-[node name="Moneta92" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta89" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45150, 98.1924)
 
-[node name="Moneta93" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta90" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45300, 208)
 
-[node name="Moneta94" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta91" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45450, 358)
 
 [node name="RampaSalto3" parent="Sezioni/4_Sonica" instance=ExtResource("19_rampa_salto")]
@@ -1621,207 +1764,250 @@ position = Vector2(50770, 478)
 [node name="Spuntoni16" parent="Sezioni/4_Sonica" instance=ExtResource("20_spuntoni")]
 position = Vector2(50930, 478)
 
-[node name="Moneta95" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta92" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50250, 358)
 
-[node name="Moneta96" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta93" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50400, 208)
 
-[node name="Moneta97" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta94" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50550, 98.1924)
 
-[node name="Moneta98" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta95" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50700, 58)
 
-[node name="Moneta99" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta96" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(50850, 98.1924)
 
-[node name="Moneta100" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta97" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(51000, 208)
 
-[node name="Moneta101" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta98" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(51150, 358)
 
-[node name="Moneta102" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta99" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(38900, 408)
 
-[node name="Moneta103" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta100" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39000, 408)
 
-[node name="Moneta104" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta101" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39100, 408)
 
-[node name="Moneta105" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta102" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39200, 408)
 
-[node name="Moneta106" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta103" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39300, 408)
 
-[node name="Moneta107" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta104" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(39400, 408)
 
-[node name="Moneta108" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta105" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45500, 408)
 
-[node name="Moneta109" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta106" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45600, 408)
 
-[node name="Moneta110" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta107" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45700, 408)
 
-[node name="Moneta111" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta108" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45800, 408)
 
-[node name="Moneta112" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta109" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(45900, 408)
 
-[node name="Moneta113" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
+[node name="Moneta110" parent="Sezioni/4_Sonica" instance=ExtResource("10_coin")]
 position = Vector2(46000, 408)
+
+[node name="Diavoletto4" parent="Sezioni/4_Sonica" instance=ExtResource("26_diavoletto")]
+position = Vector2(52000, -120)
+visible = false
+
+[node name="Ragazza" parent="Sezioni/4_Sonica/Diavoletto4/Presa" instance=ExtResource("25_ragazza")]
+position = Vector2(0, 120)
+spaventata = true
+
+[node name="PartenzaDiavoletto4" type="Marker2D" parent="Sezioni/4_Sonica"]
+position = Vector2(52000, -120)
+
+[node name="ArrivoDiavoletto2" type="Marker2D" parent="Sezioni/4_Sonica"]
+position = Vector2(53200, -700)
+
+[node name="ApparizioneDiavoletto4" parent="Sezioni/4_Sonica" node_paths=PackedStringArray("diavoletto", "partenza", "arrivo") instance=ExtResource("27_apparizione_")]
+position = Vector2(49900, 478)
+diavoletto = NodePath("../Diavoletto4")
+partenza = NodePath("../PartenzaDiavoletto4")
+arrivo = NodePath("../ArrivoDiavoletto2")
+durata = 1.6
+curvatura = 320.0
 
 [node name="ArrivoSala3" type="Marker2D" parent="Sezioni/4_Sonica"]
 position = Vector2(56800, 418)
 
-[node name="CambioSezione4" parent="Sezioni/4_Sonica" node_paths=PackedStringArray("destinazione", "cabinato_uscita", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione4" parent="Sezioni/4_Sonica" node_paths=PackedStringArray("destinazione", "colore_passaggio_rect", "etichetta_titolo", "cabinato_uscita") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(52500, 478)
+modalita = 0
+velocita_corsa = 300
 titolo_sezione = "SALA GIOCHI"
 destinazione = NodePath("../ArrivoSala3")
-cabinato_uscita = NodePath("../../5_SalaGiochi/CabinatoUscitaSonica")
 colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
 etichetta_titolo = NodePath("../../../Passaggio/Titolo")
+cabinato_uscita = NodePath("../../../Sezioni/5_SalaGiochi/CabinatoUscitaSonica")
 
 [node name="5_SalaGiochi" type="Node2D" parent="Sezioni"]
 
-[node name="CabinatoSfondo15" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo14" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(57250, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
-[node name="CabinatoSfondo16" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo15" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(57770, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
-[node name="CabinatoSfondo17" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo16" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(58290, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
-[node name="CabinatoSfondo18" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo17" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(58810, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
 [node name="NeonStrisciaAlta3" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(58000, -200)
+z_index = -15
 larghezza = 6000.0
+colore = Color(1, 0.2, 0.8, 1)
 spessore = 5.0
 alone = 0.5
 
 [node name="NeonStrisciaBassa3" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(58000, -170)
-colore = Color(0.2, 0.95, 1, 1)
+z_index = -15
 larghezza = 6000.0
+colore = Color(0.2, 0.95, 1, 1)
 spessore = 4.0
 alone = 0.4
 sfasamento = 1.5
 
-[node name="LuceNeon15" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon13" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(57510, 20)
 forma = 5
+colore = Color(1, 0.2, 0.8, 1)
 larghezza = 110.0
 altezza = 110.0
+spessore = 6.0
+sfarfallio = false
+sfasamento = 0.0
 
-[node name="InsegnaNeon8" parent="Sezioni/5_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+[node name="InsegnaNeon7" parent="Sezioni/5_SalaGiochi" instance=ExtResource("24_insegna_neon")]
 position = Vector2(57770, -90)
+testo = "ARCADE"
 colore = Color(1, 0.85, 0.2, 1)
 dimensione = 34
 sfarfallio = true
+sfasamento = 0.0
 
-[node name="LuceNeon16" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon14" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(58030, 20)
 forma = 4
 colore = Color(0.2, 0.95, 1, 1)
 larghezza = 150.0
 altezza = 80.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 0.9
 
-[node name="LuceNeon17" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon15" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(58550, 20)
 forma = 6
 colore = Color(1, 0.85, 0.2, 1)
 larghezza = 70.0
+altezza = 120.0
+spessore = 6.0
 sfarfallio = true
 sfasamento = 1.8
 
-[node name="InsegnaNeon9" parent="Sezioni/5_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+[node name="InsegnaNeon8" parent="Sezioni/5_SalaGiochi" instance=ExtResource("24_insegna_neon")]
 position = Vector2(58810, -90)
 testo = "HIGH SCORE"
 colore = Color(0.65, 0.4, 1, 1)
 dimensione = 34
+sfarfallio = false
 sfasamento = 1.4
 
-[node name="LuceNeon18" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon16" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(59070, 20)
 forma = 2
 colore = Color(0.5, 1, 0.3, 1)
 larghezza = 120.0
+altezza = 120.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 2.7
 
 [node name="NeonPavimento3" parent="Sezioni/5_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = 2
 position = Vector2(58000, 508)
-colore = Color(0.9, 0.2, 0.75, 1)
+z_index = 2
 larghezza = 6000.0
+colore = Color(0.9, 0.2, 0.75, 1)
 spessore = 4.0
 alone = 0.35
 pulsazione = false
 
 [node name="CabinatoUscitaSonica" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(56800, 478)
-scale = Vector2(1.15, 1.15)
 nome = "SONICA"
 colore_schermo = Color(0.2, 0.55, 0.95, 1)
 colore_insegna = Color(1, 0.85, 0.1, 1)
+scale = Vector2(1.15, 1.15)
 
-[node name="Moneta114" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta111" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(57000, 408)
 
-[node name="Moneta115" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta112" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(57070, 408)
 
-[node name="Moneta116" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta113" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(57140, 408)
 
-[node name="Moneta117" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta114" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(57800, 408)
 
-[node name="Moneta118" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta115" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(57870, 408)
 
-[node name="Moneta119" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta116" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(57940, 408)
 
-[node name="Moneta120" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta117" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(58600, 408)
 
-[node name="Moneta121" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta118" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(58670, 408)
 
-[node name="Moneta122" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta119" parent="Sezioni/5_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(58740, 408)
 
 [node name="SecchioPopcorn5" parent="Sezioni/5_SalaGiochi" instance=ExtResource("21_secchio_popc")]
@@ -1829,22 +2015,42 @@ position = Vector2(58200, 478)
 
 [node name="CabinatoFlappyBass" parent="Sezioni/5_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(59500, 478)
-scale = Vector2(1.15, 1.15)
 nome = "FLAPPY BASS"
 colore_schermo = Color(0.45, 0.78, 0.85, 1)
 colore_insegna = Color(0.3, 0.85, 0.3, 1)
+scale = Vector2(1.15, 1.15)
+
+[node name="Diavoletto5" parent="Sezioni/5_SalaGiochi" instance=ExtResource("26_diavoletto")]
+position = Vector2(58800, -240)
+visible = false
+
+[node name="Ragazza" parent="Sezioni/5_SalaGiochi/Diavoletto5/Presa" instance=ExtResource("25_ragazza")]
+position = Vector2(0, 120)
+spaventata = true
+
+[node name="PartenzaDiavoletto5" type="Marker2D" parent="Sezioni/5_SalaGiochi"]
+position = Vector2(58800, -240)
+
+[node name="ApparizioneDiavoletto5" parent="Sezioni/5_SalaGiochi" node_paths=PackedStringArray("diavoletto", "partenza", "arrivo") instance=ExtResource("27_apparizione_")]
+position = Vector2(58250, 478)
+diavoletto = NodePath("../Diavoletto5")
+partenza = NodePath("../PartenzaDiavoletto5")
+arrivo = NodePath("../../../Sezioni/5_SalaGiochi/CabinatoFlappyBass")
+durata = 1.5
+curvatura = -260.0
 
 [node name="ArrivoFlappyBass" type="Marker2D" parent="Sezioni/5_SalaGiochi"]
 position = Vector2(63650, 418)
 
-[node name="CambioSezione5" parent="Sezioni/5_SalaGiochi" node_paths=PackedStringArray("destinazione", "cabinato_ingresso", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione5" parent="Sezioni/5_SalaGiochi" node_paths=PackedStringArray("destinazione", "colore_passaggio_rect", "etichetta_titolo", "cabinato_ingresso") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(59360, 478)
 modalita = 3
+velocita_corsa = 300
 titolo_sezione = "FLAPPY BASS"
 destinazione = NodePath("../ArrivoFlappyBass")
-cabinato_ingresso = NodePath("../CabinatoFlappyBass")
 colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
 etichetta_titolo = NodePath("../../../Passaggio/Titolo")
+cabinato_ingresso = NodePath("../../../Sezioni/5_SalaGiochi/CabinatoFlappyBass")
 
 [node name="6_FlappyBass" type="Node2D" parent="Sezioni"]
 
@@ -2142,235 +2348,278 @@ polygon = PackedVector2Array(73100, 318, 73300, 318, 73300, 478, 73100, 478)
 [node name="TubiFlappy1" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(64600, 60)
 
-[node name="Moneta123" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta120" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(64600, 60)
 
 [node name="TubiFlappy2" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(65080, -60)
 
-[node name="Moneta124" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta121" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(65080, -60)
 
 [node name="TubiFlappy3" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(65560, -200)
 
-[node name="Moneta125" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta122" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(65560, -200)
 
 [node name="TubiFlappy4" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(66040, -80)
 
-[node name="Moneta126" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta123" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(66040, -80)
 
 [node name="TubiFlappy5" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(66520, 80)
 
-[node name="Moneta127" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta124" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(66520, 80)
 
 [node name="TubiFlappy6" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(67000, 150)
 
-[node name="Moneta128" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta125" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(67000, 150)
 
 [node name="TubiFlappy7" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(67480, 0)
 
-[node name="Moneta129" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta126" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(67480, 0)
 
 [node name="TubiFlappy8" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(67960, -180)
 
-[node name="Moneta130" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta127" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(67960, -180)
 
 [node name="TubiFlappy9" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(68440, -300)
 
-[node name="Moneta131" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta128" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(68440, -300)
 
 [node name="TubiFlappy10" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(68920, -150)
 
-[node name="Moneta132" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta129" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(68920, -150)
 
 [node name="TubiFlappy11" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(69400, 20)
 
-[node name="Moneta133" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta130" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(69400, 20)
 
 [node name="TubiFlappy12" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(69880, 140)
 
-[node name="Moneta134" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta131" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(69880, 140)
 
 [node name="TubiFlappy13" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(70360, 60)
 
-[node name="Moneta135" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta132" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(70360, 60)
 
 [node name="TubiFlappy14" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(70840, -100)
 
-[node name="Moneta136" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta133" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(70840, -100)
 
 [node name="TubiFlappy15" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(71320, -240)
 
-[node name="Moneta137" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta134" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(71320, -240)
 
 [node name="TubiFlappy16" parent="Sezioni/6_FlappyBass" instance=ExtResource("22_tubi_flappy")]
 position = Vector2(71800, -120)
 
-[node name="Moneta138" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
+[node name="Moneta135" parent="Sezioni/6_FlappyBass" instance=ExtResource("10_coin")]
 position = Vector2(71800, -120)
+
+[node name="Diavoletto6" parent="Sezioni/6_FlappyBass" instance=ExtResource("26_diavoletto")]
+position = Vector2(72250, -500)
+visible = false
+
+[node name="Ragazza" parent="Sezioni/6_FlappyBass/Diavoletto6/Presa" instance=ExtResource("25_ragazza")]
+position = Vector2(0, 120)
+spaventata = true
+
+[node name="PartenzaDiavoletto6" type="Marker2D" parent="Sezioni/6_FlappyBass"]
+position = Vector2(72250, -500)
+
+[node name="ArrivoDiavoletto3" type="Marker2D" parent="Sezioni/6_FlappyBass"]
+position = Vector2(73000, -800)
+
+[node name="ApparizioneDiavoletto6" parent="Sezioni/6_FlappyBass" node_paths=PackedStringArray("diavoletto", "partenza", "arrivo") instance=ExtResource("27_apparizione_")]
+position = Vector2(71050, 478)
+diavoletto = NodePath("../Diavoletto6")
+partenza = NodePath("../PartenzaDiavoletto6")
+arrivo = NodePath("../ArrivoDiavoletto3")
+durata = 1.8
+curvatura = 300.0
 
 [node name="ArrivoSala4" type="Marker2D" parent="Sezioni/6_FlappyBass"]
 position = Vector2(76800, 418)
 
-[node name="CambioSezione6" parent="Sezioni/6_FlappyBass" node_paths=PackedStringArray("destinazione", "cabinato_uscita", "colore_passaggio_rect", "etichetta_titolo") instance=ExtResource("13_cambio_sezio")]
+[node name="CambioSezione6" parent="Sezioni/6_FlappyBass" node_paths=PackedStringArray("destinazione", "colore_passaggio_rect", "etichetta_titolo", "cabinato_uscita") instance=ExtResource("13_cambio_sezio")]
 position = Vector2(72500, 478)
+modalita = 0
+velocita_corsa = 300
 titolo_sezione = "SALA GIOCHI"
 destinazione = NodePath("../ArrivoSala4")
-cabinato_uscita = NodePath("../../7_SalaGiochi/CabinatoUscitaFlappyBass")
 colore_passaggio_rect = NodePath("../../../Passaggio/Colore")
 etichetta_titolo = NodePath("../../../Passaggio/Titolo")
+cabinato_uscita = NodePath("../../../Sezioni/7_SalaGiochi/CabinatoUscitaFlappyBass")
 
 [node name="7_SalaGiochi" type="Node2D" parent="Sezioni"]
 
-[node name="CabinatoSfondo19" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo18" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(77250, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "SPACE"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
-[node name="CabinatoSfondo20" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo19" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(77770, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "RACE"
 colore_schermo = Color(1, 0.4, 0.2, 1)
 colore_insegna = Color(0.3, 0.9, 0.4, 1)
 
-[node name="CabinatoSfondo21" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo20" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(78290, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "PUZZLE"
 colore_schermo = Color(0.6, 0.4, 1, 1)
 colore_insegna = Color(1, 0.85, 0.2, 1)
 
-[node name="CabinatoSfondo22" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
-modulate = Color(0.65, 0.65, 0.75, 1)
-z_index = -10
+[node name="CabinatoSfondo21" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(78810, 478)
+z_index = -10
+modulate = Color(0.65, 0.65, 0.75, 1)
 scale = Vector2(0.8, 0.8)
 nome = "FIGHT"
+colore_schermo = Color(0.2, 0.9, 1, 1)
+colore_insegna = Color(1, 0.3, 0.7, 1)
 
 [node name="NeonStrisciaAlta4" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(78000, -200)
+z_index = -15
 larghezza = 6000.0
+colore = Color(1, 0.2, 0.8, 1)
 spessore = 5.0
 alone = 0.5
 
 [node name="NeonStrisciaBassa4" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = -15
 position = Vector2(78000, -170)
-colore = Color(0.2, 0.95, 1, 1)
+z_index = -15
 larghezza = 6000.0
+colore = Color(0.2, 0.95, 1, 1)
 spessore = 4.0
 alone = 0.4
 sfasamento = 1.5
 
-[node name="LuceNeon19" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon17" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(77510, 20)
 forma = 5
+colore = Color(1, 0.2, 0.8, 1)
 larghezza = 110.0
 altezza = 110.0
+spessore = 6.0
+sfarfallio = false
+sfasamento = 0.0
 
-[node name="InsegnaNeon10" parent="Sezioni/7_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+[node name="InsegnaNeon9" parent="Sezioni/7_SalaGiochi" instance=ExtResource("24_insegna_neon")]
 position = Vector2(77770, -90)
+testo = "ARCADE"
 colore = Color(1, 0.85, 0.2, 1)
 dimensione = 34
 sfarfallio = true
+sfasamento = 0.0
 
-[node name="LuceNeon20" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon18" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(78030, 20)
 forma = 4
 colore = Color(0.2, 0.95, 1, 1)
 larghezza = 150.0
 altezza = 80.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 0.9
 
-[node name="LuceNeon21" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon19" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(78550, 20)
 forma = 6
 colore = Color(1, 0.85, 0.2, 1)
 larghezza = 70.0
+altezza = 120.0
+spessore = 6.0
 sfarfallio = true
 sfasamento = 1.8
 
-[node name="InsegnaNeon11" parent="Sezioni/7_SalaGiochi" instance=ExtResource("24_insegna_neon")]
+[node name="InsegnaNeon10" parent="Sezioni/7_SalaGiochi" instance=ExtResource("24_insegna_neon")]
 position = Vector2(78810, -90)
 testo = "HIGH SCORE"
 colore = Color(0.65, 0.4, 1, 1)
 dimensione = 34
+sfarfallio = false
 sfasamento = 1.4
 
-[node name="LuceNeon22" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
+[node name="LuceNeon20" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
 position = Vector2(79070, 20)
 forma = 2
 colore = Color(0.5, 1, 0.3, 1)
 larghezza = 120.0
+altezza = 120.0
+spessore = 6.0
+sfarfallio = false
 sfasamento = 2.7
 
 [node name="NeonPavimento4" parent="Sezioni/7_SalaGiochi" instance=ExtResource("23_luce_neon")]
-z_index = 2
 position = Vector2(78000, 508)
-colore = Color(0.9, 0.2, 0.75, 1)
+z_index = 2
 larghezza = 6000.0
+colore = Color(0.9, 0.2, 0.75, 1)
 spessore = 4.0
 alone = 0.35
 pulsazione = false
 
 [node name="CabinatoUscitaFlappyBass" parent="Sezioni/7_SalaGiochi" instance=ExtResource("12_cabinato")]
 position = Vector2(76800, 478)
-scale = Vector2(1.15, 1.15)
 nome = "FLAPPY BASS"
 colore_schermo = Color(0.45, 0.78, 0.85, 1)
 colore_insegna = Color(0.3, 0.85, 0.3, 1)
+scale = Vector2(1.15, 1.15)
 
-[node name="Moneta139" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta136" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(76900, 408)
 
-[node name="Moneta140" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta137" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(76970, 408)
 
-[node name="Moneta141" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta138" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(77040, 408)
 
-[node name="Moneta142" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
+[node name="Moneta139" parent="Sezioni/7_SalaGiochi" instance=ExtResource("10_coin")]
 position = Vector2(77110, 408)
 
 [node name="FinishLine" parent="." instance=ExtResource("11_finish_line")]
 position = Vector2(77500, 388)
 
 [node name="Player" parent="." instance=ExtResource("9_player_gelat")]
-position = Vector2(90, 418)
+position = Vector2(120, 418)
 
 [connection signal="pressed" from="LevelUI/UI/PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="LevelUI/UI/PausePanel/ResumeButton" to="." method="_on_resume_button_pressed"]

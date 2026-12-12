@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/sala_giochi/ragazza.gd" id="1_ragazza"]
+
+[node name="Ragazza" type="Node2D"]
+script = ExtResource("1_ragazza")
+
+[node name="Grafica" type="Node2D" parent="."]
+
+[node name="CapelliDietro" type="Polygon2D" parent="Grafica"]
+color = Color(0.45, 0.25, 0.12, 1)
+polygon = PackedVector2Array(-20, -112, 20, -112, 24, -66, -24, -66)
+
+[node name="GambaSinistra" type="Polygon2D" parent="Grafica"]
+color = Color(0.98, 0.8, 0.66, 1)
+polygon = PackedVector2Array(-11, -32, -4, -32, -4, -4, -11, -4)
+
+[node name="GambaDestra" type="Polygon2D" parent="Grafica"]
+color = Color(0.98, 0.8, 0.66, 1)
+polygon = PackedVector2Array(4, -32, 11, -32, 11, -4, 4, -4)
+
+[node name="ScarpaSinistra" type="Polygon2D" parent="Grafica"]
+color = Color(0.6, 0.1, 0.25, 1)
+polygon = PackedVector2Array(-14, -6, -2, -6, -2, 0, -14, 0)
+
+[node name="ScarpaDestra" type="Polygon2D" parent="Grafica"]
+color = Color(0.6, 0.1, 0.25, 1)
+polygon = PackedVector2Array(2, -6, 14, -6, 14, 0, 2, 0)
+
+[node name="Vestito" type="Polygon2D" parent="Grafica"]
+color = Color(0.95, 0.4, 0.65, 1)
+polygon = PackedVector2Array(-12, -80, 12, -80, 24, -28, -24, -28)
+
+[node name="Cintura" type="Polygon2D" parent="Grafica"]
+color = Color(1, 0.85, 0.9, 1)
+polygon = PackedVector2Array(-15, -64, 15, -64, 15, -59, -15, -59)
+
+[node name="BraccioSinistro" type="Polygon2D" parent="Grafica"]
+position = Vector2(-13, -76)
+color = Color(0.98, 0.8, 0.66, 1)
+polygon = PackedVector2Array(-5, 0, 1, 0, 1, 32, -5, 32)
+
+[node name="BraccioDestro" type="Polygon2D" parent="Grafica"]
+position = Vector2(13, -76)
+color = Color(0.98, 0.8, 0.66, 1)
+polygon = PackedVector2Array(-1, 0, 5, 0, 5, 32, -1, 32)
+
+[node name="Collo" type="Polygon2D" parent="Grafica"]
+color = Color(0.98, 0.8, 0.66, 1)
+polygon = PackedVector2Array(-4, -86, 4, -86, 4, -78, -4, -78)
+
+[node name="Testa" type="Polygon2D" parent="Grafica"]
+color = Color(0.98, 0.8, 0.66, 1)
+polygon = PackedVector2Array(16, -100, 15.2, -94.7, 12.9, -90, 9.4, -86.2, 4.9, -83.8, 0, -83, -4.9, -83.8, -9.4, -86.2, -12.9, -90, -15.2, -94.7, -16, -100, -15.2, -105.3, -12.9, -110, -9.4, -113.8, -4.9, -116.2, -0, -117, 4.9, -116.2, 9.4, -113.8, 12.9, -110, 15.2, -105.3)
+
+[node name="Frangia" type="Polygon2D" parent="Grafica"]
+color = Color(0.45, 0.25, 0.12, 1)
+polygon = PackedVector2Array(-17, -104, -14, -114, -4, -118, 8, -118, 16, -112, 17, -102, 8, -108, -2, -106, -10, -108)
+
+[node name="Fiocco" type="Polygon2D" parent="Grafica"]
+color = Color(0.9, 0.1, 0.25, 1)
+polygon = PackedVector2Array(8, -118, 22, -126, 22, -112, 8, -118, 14, -122)
+
+[node name="OcchioSinistro" type="Polygon2D" parent="Grafica"]
+color = Color(0.1, 0.1, 0.2, 1)
+polygon = PackedVector2Array(-3.5, -99, -4.2, -96.5, -6, -95.5, -7.8, -96.5, -8.5, -99, -7.8, -101.5, -6, -102.5, -4.2, -101.5)
+
+[node name="OcchioDestro" type="Polygon2D" parent="Grafica"]
+color = Color(0.1, 0.1, 0.2, 1)
+polygon = PackedVector2Array(8.5, -99, 7.8, -96.5, 6, -95.5, 4.2, -96.5, 3.5, -99, 4.2, -101.5, 6, -102.5, 7.8, -101.5)
+
+[node name="Guancia" type="Polygon2D" parent="Grafica"]
+color = Color(1, 0.6, 0.65, 0.6)
+polygon = PackedVector2Array(-7, -93, -7.9, -90.9, -10, -90, -12.1, -90.9, -13, -93, -12.1, -95.1, -10, -96, -7.9, -95.1)
+
+[node name="Guancia2" type="Polygon2D" parent="Grafica"]
+color = Color(1, 0.6, 0.65, 0.6)
+polygon = PackedVector2Array(13, -93, 12.1, -90.9, 10, -90, 7.9, -90.9, 7, -93, 7.9, -95.1, 10, -96, 12.1, -95.1)
+
+[node name="Bocca" type="Polygon2D" parent="Grafica"]
+color = Color(0.75, 0.2, 0.3, 1)
+polygon = PackedVector2Array(-3, -91, 3, -91, 0, -88)
